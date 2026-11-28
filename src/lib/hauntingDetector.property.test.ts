@@ -256,4 +256,78 @@ describe("hauntingDetector properties", () => {
       { numRuns: 100 }
     );
   });
+
+  // Feature: graveyard-core-logic, Property 7: Output is sorted correctly
+  // **Validates: Requirements 4.2**
+  it("Property 7: output is sorted by estimatedMonthlyCost descending, then id ascending", () => {
+    // Several series, each for a distinct merchant, with a mix of intervals.
+    // Amounts come from a small shared pool half the time so that different
+    // merchants tie on estimatedMonthlyCost and the id tie-break is exercised.
+    const seriesAmountArbitrary = fc.oneof(
+      fc.constantFrom(100_000, 250_000, 500_000),
+      amountArbitrary
+    );
+
+    const seriesArbitrary = (merchant: string): fc.Arbitrary<DebitRecord[]> =>
+      fc
+        .record({
+          amount: seriesAmountArbitrary,
+          gap: fc.constantFrom(7, 30, 365),
+          start: fc
+            .date({
+              min: new Date("2000-01-01T00:00:00.000Z"),
+              max: new Date("2090-01-01T00:00:00.000Z"),
+              noInvalidDate: true,
+            })
+            .map((d) => d.toISOString().slice(0, 10)),
+          count: fc.integer({ min: 3, max: 5 }),
+        })
+        .map(({ amount, gap, start, count }) =>
+          Array.from({ length: count }, (_, i) => ({
+            amount,
+            date: addUtcDays(start, i * gap),
+            normalisedMerchant: merchant,
+            displayName: merchant,
+          }))
+        );
+
+    const recordsArbitrary: fc.Arbitrary<{ seriesCount: number; records: DebitRecord[] }> =
+      fc
+        .tuple(
+          fc.uniqueArray(
+            merchantArbitrary.chain((merchant) =>
+              fc.tuple(fc.constant(merchant), seriesArbitrary(merchant))
+            ),
+            { selector: ([merchant]) => merchant, minLength: 2, maxLength: 8 }
+          ),
+          fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 10 })
+        )
+        .map(([series, noise]) => ({
+          seriesCount: series.length,
+          records: [
+            ...series.flatMap(([, recs]) => recs),
+            // Keep noise off the series merchants so each series stays intact.
+            ...noise.filter(
+              (n) => !series.some(([merchant]) => merchant === n.normalisedMerchant)
+            ),
+          ],
+        }));
+
+    fc.assert(
+      fc.property(recordsArbitrary, isoDateArbitrary, ({ seriesCount, records }, refDate) => {
+        const result = detectHauntings(records, refDate);
+        // Not vacuous: every generated series is detected as a haunting.
+        expect(result.length).toBeGreaterThanOrEqual(seriesCount);
+        for (let i = 0; i + 1 < result.length; i++) {
+          const a = result[i];
+          const b = result[i + 1];
+          expect(
+            a.estimatedMonthlyCost > b.estimatedMonthlyCost ||
+              (a.estimatedMonthlyCost === b.estimatedMonthlyCost && a.id <= b.id)
+          ).toBe(true);
+        }
+      }),
+      { numRuns: 100 }
+    );
+  });
 });
