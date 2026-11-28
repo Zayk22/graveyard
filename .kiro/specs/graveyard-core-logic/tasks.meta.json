@@ -341,6 +341,18 @@
         "executionId": "cb035920-96b4-42c4-9c54-2da25e12a74d",
         "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
         "timestamp": 1795895544439
+      },
+      {
+        "executionId": "fab1ca91-50ec-4191-8899-d3c3557f9b99",
+        "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
+        "timestamp": 1795896061307
+      }
+    ],
+    "14.3 Write Property 5 (deduplication idempotence) in `src/lib/hauntingDetector.property.test.ts`": [
+      {
+        "executionId": "fab1ca91-50ec-4191-8899-d3c3557f9b99",
+        "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
+        "timestamp": 1795896064941
       }
     ]
   }

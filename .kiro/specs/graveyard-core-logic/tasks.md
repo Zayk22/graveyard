@@ -224,13 +224,13 @@ Implement two pure TypeScript modules â€” `alertParser` and `hauntingDetector` â
     - `{ numRuns: 100 }`
     - **Property 3: Haunting detection requires at least 3 qualifying charges**
     - **Validates: Requirements 3.3**
-  - [-] 14.2 Write Property 4 (shuffle invariance) in `src/lib/hauntingDetector.property.test.ts`
+  - [x] 14.2 Write Property 4 (shuffle invariance) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: `fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 30 })`; apply Fisher-Yates shuffle inside the property
     - Assert shuffled and unshuffled calls produce hauntings with the same ids and values
     - `{ numRuns: 100 }`
     - **Property 4: Haunting detection is order-independent**
     - **Validates: Requirements 4.1**
-  - [ ] 14.3 Write Property 5 (deduplication idempotence) in `src/lib/hauntingDetector.property.test.ts`
+  - [-] 14.3 Write Property 5 (deduplication idempotence) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: same array; concat with itself to double every record
     - Assert `detectHauntings(doubled, refDate)` equals `detectHauntings(original, refDate)`
     - `{ numRuns: 100 }`

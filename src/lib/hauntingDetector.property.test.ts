@@ -160,4 +160,52 @@ describe("hauntingDetector properties", () => {
       { numRuns: 100 }
     );
   });
+
+  // Feature: graveyard-core-logic, Property 5: Deduplication is idempotent
+  // **Validates: Requirements 3.2**
+  it("Property 5: doubling every record does not change the detected hauntings", () => {
+    // Monthly series (3-6 charges, same amount, 30 days apart) produce real
+    // hauntings, so doubling genuinely duplicates (merchant, amount, date)
+    // triples that feed a non-empty result.
+    const seriesArbitrary: fc.Arbitrary<DebitRecord[]> = fc
+      .record({
+        merchant: merchantArbitrary,
+        amount: amountArbitrary,
+        start: fc
+          .date({
+            min: new Date("2000-01-01T00:00:00.000Z"),
+            max: new Date("2095-01-01T00:00:00.000Z"),
+            noInvalidDate: true,
+          })
+          .map((d) => d.toISOString().slice(0, 10)),
+        names: fc.array(displayNameArbitrary, { minLength: 6, maxLength: 6 }),
+        count: fc.integer({ min: 3, max: 6 }),
+      })
+      .map(({ merchant, amount, start, names, count }) =>
+        Array.from({ length: count }, (_, i) => ({
+          amount,
+          date: addUtcDays(start, i * 30),
+          normalisedMerchant: merchant,
+          displayName: names[i],
+        }))
+      );
+
+    const recordsArbitrary: fc.Arbitrary<DebitRecord[]> = fc
+      .tuple(
+        fc.array(seriesArbitrary, { minLength: 0, maxLength: 4 }),
+        fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 20 })
+      )
+      .map(([series, noise]) => [...series.flat(), ...noise]);
+
+    fc.assert(
+      fc.property(recordsArbitrary, isoDateArbitrary, (records, refDate) => {
+        const doubled = [...records, ...records];
+        expect(doubled).toHaveLength(records.length * 2);
+        expect(detectHauntings(doubled, refDate)).toEqual(
+          detectHauntings(records, refDate)
+        );
+      }),
+      { numRuns: 100 }
+    );
+  });
 });
