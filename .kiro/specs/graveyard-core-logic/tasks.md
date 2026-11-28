@@ -203,14 +203,14 @@ Implement two pure TypeScript modules — `alertParser` and `hauntingDetector` �
 - [x] 12. Checkpoint — Core implementation complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Write property-based tests — formatNaira and Alert Parser
-  - [ ] 13.1 Write Property 1 (formatNaira round-trip) in `src/lib/alertParser.property.test.ts`
+- [x] 13. Write property-based tests — formatNaira and Alert Parser
+  - [x] 13.1 Write Property 1 (formatNaira round-trip) in `src/lib/alertParser.property.test.ts`
     - Arbitrary: `fc.integer({ min: 0, max: 999_999_999 })`
     - Assert `parseNgnAmount(formatNaira(kobo))` returns `{ ok: true, kobo }` for all generated values
     - `{ numRuns: 100 }`
     - **Property 1: formatNaira/parseNgnAmount round-trip**
     - **Validates: Requirements 2.4**
-  - [ ] 13.2 Write Property 2 (parser never throws) in `src/lib/alertParser.property.test.ts`
+  - [x] 13.2 Write Property 2 (parser never throws) in `src/lib/alertParser.property.test.ts`
     - Arbitrary: `fc.string()` and a date-string mapped from `fc.date({ min: new Date("2000-01-01"), max: new Date("2099-12-31") })`
     - Assert `parseAlerts` does not throw and returns an object where `records` and `unparseable` are both arrays (they may be non-empty for inputs that happen to match a debit format)
     - `{ numRuns: 100 }`
