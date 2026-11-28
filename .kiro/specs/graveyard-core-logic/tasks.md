@@ -242,13 +242,13 @@ Implement two pure TypeScript modules â€” `alertParser` and `hauntingDetector` â
     - `{ numRuns: 100 }`
     - **Property 6: Generated monthly series yields exactly one haunting**
     - **Validates: Requirements 3.5**
-  - [-] 14.5 Write Property 7 (output is sorted correctly) in `src/lib/hauntingDetector.property.test.ts`
+  - [x] 14.5 Write Property 7 (output is sorted correctly) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: `fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 30 })`
     - For every adjacent pair `[a, b]`, assert `a.estimatedMonthlyCost > b.estimatedMonthlyCost || (a.estimatedMonthlyCost === b.estimatedMonthlyCost && a.id <= b.id)`
     - `{ numRuns: 100 }`
     - **Property 7: Output is sorted correctly**
     - **Validates: Requirements 4.2**
-  - [ ] 14.6 Write Property 8 (chargeCount equals sourceCharges.length) in `src/lib/hauntingDetector.property.test.ts`
+  - [-] 14.6 Write Property 8 (chargeCount equals sourceCharges.length) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: `fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 30 })`
     - Assert every haunting satisfies `haunting.chargeCount === haunting.sourceCharges.length`
     - `{ numRuns: 100 }`

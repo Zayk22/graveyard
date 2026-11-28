@@ -330,4 +330,117 @@ describe("hauntingDetector properties", () => {
       { numRuns: 100 }
     );
   });
+
+  // Feature: graveyard-core-logic, Property 8: chargeCount equals sourceCharges.length
+  // **Validates: Requirements 3.15, 3.16**
+  it("Property 8: every haunting has chargeCount equal to the distinct (date, amount) pairs of its merchant in the input", () => {
+    // 1-5 series (weekly, monthly or yearly) for distinct merchants, each with
+    // 1-3 same-merchant outlier charges (amount = integer multiplier >= 3 times
+    // the series amount, so outside the +/-10% tolerance) on dates distinct
+    // from the series dates and from each other. Plus noise records on other
+    // merchants. The number of outliers is capped at count - 1 so the outliers
+    // cannot pull the initial median away from the series amount.
+    const seriesArbitrary = (merchant: string): fc.Arbitrary<DebitRecord[]> =>
+      fc
+        .record({
+          amount: amountArbitrary,
+          gap: fc.constantFrom(7, 30, 365),
+          start: fc
+            .date({
+              min: new Date("2000-01-01T00:00:00.000Z"),
+              max: new Date("2090-01-01T00:00:00.000Z"),
+              noInvalidDate: true,
+            })
+            .map((d) => d.toISOString().slice(0, 10)),
+          count: fc.integer({ min: 3, max: 6 }),
+          outlierCount: fc.integer({ min: 1, max: 3 }),
+          outlierOffsets: fc.array(fc.integer({ min: 1, max: 2000 }), {
+            minLength: 3,
+            maxLength: 3,
+          }),
+          outlierMultipliers: fc.array(fc.integer({ min: 3, max: 10 }), {
+            minLength: 3,
+            maxLength: 3,
+          }),
+        })
+        .map(
+          ({
+            amount,
+            gap,
+            start,
+            count,
+            outlierCount,
+            outlierOffsets,
+            outlierMultipliers,
+          }) => {
+            const usedOffsets = new Set<number>();
+            const series: DebitRecord[] = [];
+            for (let i = 0; i < count; i++) {
+              usedOffsets.add(i * gap);
+              series.push({
+                amount,
+                date: addUtcDays(start, i * gap),
+                normalisedMerchant: merchant,
+                displayName: merchant,
+              });
+            }
+            const outliers: DebitRecord[] = [];
+            const outliersToAdd = Math.min(outlierCount, count - 1);
+            for (let j = 0; j < outliersToAdd; j++) {
+              let offset = outlierOffsets[j];
+              while (usedOffsets.has(offset)) offset++;
+              usedOffsets.add(offset);
+              outliers.push({
+                amount: outlierMultipliers[j] * amount,
+                date: addUtcDays(start, offset),
+                normalisedMerchant: merchant,
+                displayName: merchant,
+              });
+            }
+            return [...series, ...outliers];
+          }
+        );
+
+    const recordsArbitrary: fc.Arbitrary<{ seriesCount: number; records: DebitRecord[] }> =
+      fc
+        .tuple(
+          fc.uniqueArray(
+            merchantArbitrary.chain((merchant) =>
+              fc.tuple(fc.constant(merchant), seriesArbitrary(merchant))
+            ),
+            { selector: ([merchant]) => merchant, minLength: 1, maxLength: 5 }
+          ),
+          fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 20 })
+        )
+        .map(([series, noise]) => ({
+          seriesCount: series.length,
+          records: [
+            ...series.flatMap(([, recs]) => recs),
+            // Keep noise off the series merchants so each series stays intact.
+            ...noise.filter(
+              (n) => !series.some(([merchant]) => merchant === n.normalisedMerchant)
+            ),
+          ],
+        }));
+
+    fc.assert(
+      fc.property(recordsArbitrary, isoDateArbitrary, ({ seriesCount, records }, refDate) => {
+        const result = detectHauntings(records, refDate);
+        // Not vacuous: every generated series is detected as a haunting.
+        expect(result.length).toBeGreaterThanOrEqual(seriesCount);
+        expect(result.length).toBeGreaterThan(0);
+        for (const haunting of result) {
+          // Expected count computed independently from the input records.
+          const pairs = new Set<string>();
+          for (const record of records) {
+            if (record.normalisedMerchant === haunting.normalisedMerchant) {
+              pairs.add(`${record.date}|${record.amount}`);
+            }
+          }
+          expect(haunting.chargeCount).toBe(pairs.size);
+        }
+      }),
+      { numRuns: 100 }
+    );
+  });
 });
