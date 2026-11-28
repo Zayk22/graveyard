@@ -443,4 +443,115 @@ describe("hauntingDetector properties", () => {
       { numRuns: 100 }
     );
   });
+
+  // Feature: graveyard-core-logic, Property 9: Every haunting has at least 3 charges within tolerance
+  // **Validates: Requirements 3.3, 3.8**
+  it("Property 9: every haunting has at least 3 sourceCharges within 10 percent of typicalAmount", () => {
+    // 1-5 series (weekly, monthly or yearly) for distinct merchants, each with
+    // same-merchant outlier charges (integer multiplier >= 3 of the series
+    // amount, so far outside the +/-10% tolerance) on distinct dates. Outliers
+    // are capped at count - 1 so they cannot move the median off the series
+    // amount. Plus noise records on other merchants.
+    const seriesArbitrary = (merchant: string): fc.Arbitrary<DebitRecord[]> =>
+      fc
+        .record({
+          amount: amountArbitrary,
+          gap: fc.constantFrom(7, 30, 365),
+          start: fc
+            .date({
+              min: new Date("2000-01-01T00:00:00.000Z"),
+              max: new Date("2090-01-01T00:00:00.000Z"),
+              noInvalidDate: true,
+            })
+            .map((d) => d.toISOString().slice(0, 10)),
+          count: fc.integer({ min: 3, max: 6 }),
+          outlierCount: fc.integer({ min: 0, max: 3 }),
+          outlierOffsets: fc.array(fc.integer({ min: 1, max: 2000 }), {
+            minLength: 3,
+            maxLength: 3,
+          }),
+          outlierMultipliers: fc.array(fc.integer({ min: 3, max: 10 }), {
+            minLength: 3,
+            maxLength: 3,
+          }),
+        })
+        .map(
+          ({
+            amount,
+            gap,
+            start,
+            count,
+            outlierCount,
+            outlierOffsets,
+            outlierMultipliers,
+          }) => {
+            const usedOffsets = new Set<number>();
+            const records: DebitRecord[] = [];
+            for (let i = 0; i < count; i++) {
+              usedOffsets.add(i * gap);
+              records.push({
+                amount,
+                date: addUtcDays(start, i * gap),
+                normalisedMerchant: merchant,
+                displayName: merchant,
+              });
+            }
+            const outliersToAdd = Math.min(outlierCount, count - 1);
+            for (let j = 0; j < outliersToAdd; j++) {
+              let offset = outlierOffsets[j];
+              while (usedOffsets.has(offset)) offset++;
+              usedOffsets.add(offset);
+              records.push({
+                amount: outlierMultipliers[j] * amount,
+                date: addUtcDays(start, offset),
+                normalisedMerchant: merchant,
+                displayName: merchant,
+              });
+            }
+            return records;
+          }
+        );
+
+    const recordsArbitrary: fc.Arbitrary<{ seriesCount: number; records: DebitRecord[] }> =
+      fc
+        .tuple(
+          fc.uniqueArray(
+            merchantArbitrary.chain((merchant) =>
+              fc.tuple(fc.constant(merchant), seriesArbitrary(merchant))
+            ),
+            { selector: ([merchant]) => merchant, minLength: 1, maxLength: 5 }
+          ),
+          fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 20 })
+        )
+        .map(([series, noise]) => ({
+          seriesCount: series.length,
+          records: [
+            ...series.flatMap(([, recs]) => recs),
+            // Keep noise off the series merchants so each series stays intact.
+            ...noise.filter(
+              (n) => !series.some(([merchant]) => merchant === n.normalisedMerchant)
+            ),
+          ],
+        }));
+
+    fc.assert(
+      fc.property(recordsArbitrary, isoDateArbitrary, ({ seriesCount, records }, refDate) => {
+        const result = detectHauntings(records, refDate);
+        // Not vacuous: every generated series is detected as a haunting.
+        expect(result.length).toBeGreaterThanOrEqual(seriesCount);
+        for (const haunting of result) {
+          const typical = haunting.typicalAmount;
+          let within = 0;
+          for (const charge of haunting.sourceCharges) {
+            // |amount - typical| <= 10% of typical, in integer kobo.
+            const diff = charge.amount - typical;
+            const absDiff = diff < 0 ? -diff : diff;
+            if (absDiff * 10 <= typical) within++;
+          }
+          expect(within).toBeGreaterThanOrEqual(3);
+        }
+      }),
+      { numRuns: 100 }
+    );
+  });
 });

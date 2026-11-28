@@ -248,13 +248,13 @@ Implement two pure TypeScript modules — `alertParser` and `hauntingDetector` �
     - `{ numRuns: 100 }`
     - **Property 7: Output is sorted correctly**
     - **Validates: Requirements 4.2**
-  - [-] 14.6 Write Property 8 (chargeCount equals sourceCharges.length) in `src/lib/hauntingDetector.property.test.ts`
+  - [x] 14.6 Write Property 8 (chargeCount equals sourceCharges.length) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: `fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 30 })`
     - Assert every haunting satisfies `haunting.chargeCount === haunting.sourceCharges.length`
     - `{ numRuns: 100 }`
     - **Property 8: chargeCount equals sourceCharges.length**
     - **Validates: Requirements 3.15, 3.16**
-  - [ ] 14.7 Write Property 9 (every haunting has ≥3 charges within tolerance) in `src/lib/hauntingDetector.property.test.ts`
+  - [-] 14.7 Write Property 9 (every haunting has ≥3 charges within tolerance) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: `fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 30 })`
     - Assert every haunting: filtering `sourceCharges` to `amount` within ±10% of `typicalAmount` yields ≥3 records
     - `{ numRuns: 100 }`

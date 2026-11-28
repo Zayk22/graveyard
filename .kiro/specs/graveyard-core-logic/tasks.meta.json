@@ -389,6 +389,18 @@
         "executionId": "deff348c-7e50-4f01-8d54-7b49a180a360",
         "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
         "timestamp": 1795898401296
+      },
+      {
+        "executionId": "7a183e3c-1dfb-43aa-b0a8-772187155a93",
+        "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
+        "timestamp": 1795899113622
+      }
+    ],
+    "14.7 Write Property 9 (every haunting has ≥3 charges within tolerance) in `src/lib/hauntingDetector.property.test.ts`": [
+      {
+        "executionId": "7a183e3c-1dfb-43aa-b0a8-772187155a93",
+        "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
+        "timestamp": 1795899118872
       }
     ]
   }
