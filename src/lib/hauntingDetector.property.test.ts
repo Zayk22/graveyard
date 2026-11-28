@@ -208,4 +208,52 @@ describe("hauntingDetector properties", () => {
       { numRuns: 100 }
     );
   });
+
+  // Feature: graveyard-core-logic, Property 6: Generated monthly series yields exactly one haunting
+  // **Validates: Requirements 3.5**
+  it("Property 6: a generated monthly series yields exactly one monthly haunting", () => {
+    // 3-12 charges, one merchant, identical amount, each gap 28-31 days.
+    // Start is capped at 2095 so 11 gaps of 31 days stay well before 2100.
+    const monthlySeriesArbitrary: fc.Arbitrary<DebitRecord[]> = fc
+      .record({
+        merchant: merchantArbitrary,
+        amount: fc.integer({ min: 1, max: 100_000_000 }),
+        start: fc
+          .date({
+            min: new Date("2000-01-01T00:00:00.000Z"),
+            max: new Date("2095-01-01T00:00:00.000Z"),
+            noInvalidDate: true,
+          })
+          .map((d) => d.toISOString().slice(0, 10)),
+        count: fc.integer({ min: 3, max: 12 }),
+        gaps: fc.array(fc.integer({ min: 28, max: 31 }), {
+          minLength: 11,
+          maxLength: 11,
+        }),
+        names: fc.array(displayNameArbitrary, { minLength: 12, maxLength: 12 }),
+      })
+      .map(({ merchant, amount, start, count, gaps, names }) => {
+        const records: DebitRecord[] = [];
+        let date = start;
+        for (let i = 0; i < count; i++) {
+          if (i > 0) date = addUtcDays(date, gaps[i - 1]);
+          records.push({
+            amount,
+            date,
+            normalisedMerchant: merchant,
+            displayName: names[i],
+          });
+        }
+        return records;
+      });
+
+    fc.assert(
+      fc.property(monthlySeriesArbitrary, isoDateArbitrary, (records, refDate) => {
+        const result = detectHauntings(records, refDate);
+        expect(result).toHaveLength(1);
+        expect(result[0].interval).toBe("monthly");
+      }),
+      { numRuns: 100 }
+    );
+  });
 });

@@ -353,6 +353,18 @@
         "executionId": "fab1ca91-50ec-4191-8899-d3c3557f9b99",
         "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
         "timestamp": 1795896064941
+      },
+      {
+        "executionId": "12b0a622-f7b8-486b-8518-0efb99b8b15b",
+        "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
+        "timestamp": 1795896945414
+      }
+    ],
+    "14.4 Write Property 6 (generated monthly series yields exactly one haunting) in `src/lib/hauntingDetector.property.test.ts`": [
+      {
+        "executionId": "12b0a622-f7b8-486b-8518-0efb99b8b15b",
+        "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
+        "timestamp": 1795896948477
       }
     ]
   }

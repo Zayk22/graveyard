@@ -230,13 +230,13 @@ Implement two pure TypeScript modules â€” `alertParser` and `hauntingDetector` â
     - `{ numRuns: 100 }`
     - **Property 4: Haunting detection is order-independent**
     - **Validates: Requirements 4.1**
-  - [-] 14.3 Write Property 5 (deduplication idempotence) in `src/lib/hauntingDetector.property.test.ts`
+  - [x] 14.3 Write Property 5 (deduplication idempotence) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: same array; concat with itself to double every record
     - Assert `detectHauntings(doubled, refDate)` equals `detectHauntings(original, refDate)`
     - `{ numRuns: 100 }`
     - **Property 5: Deduplication is idempotent**
     - **Validates: Requirements 3.2**
-  - [ ] 14.4 Write Property 6 (generated monthly series yields exactly one haunting) in `src/lib/hauntingDetector.property.test.ts`
+  - [-] 14.4 Write Property 6 (generated monthly series yields exactly one haunting) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: `fc.integer({ min: 3, max: 12 })` count, `fc.integer({ min: 1, max: 100_000_000 })` fixed amount, dates by adding `fc.integer({ min: 28, max: 31 })` days successively from a base date
     - Assert result has exactly one haunting with `interval === "monthly"`
     - `{ numRuns: 100 }`
