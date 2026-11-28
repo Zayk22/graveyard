@@ -102,7 +102,62 @@ describe("hauntingDetector properties", () => {
       { numRuns: 100 }
     );
   });
-});
 
-// Keep the shared arbitrary referenced until later properties use it.
-void debitRecordArbitrary;
+  // Feature: graveyard-core-logic, Property 4: Haunting detection is order-independent
+  // **Validates: Requirements 4.1**
+  it("Property 4: shuffling the input does not change the detected hauntings", () => {
+    // Monthly series: 3-6 charges, same amount, 30 days apart. These produce
+    // real hauntings, so the shuffle has something to disturb.
+    const seriesArbitrary: fc.Arbitrary<DebitRecord[]> = fc
+      .record({
+        merchant: merchantArbitrary,
+        amount: amountArbitrary,
+        start: fc
+          .date({
+            min: new Date("2000-01-01T00:00:00.000Z"),
+            max: new Date("2095-01-01T00:00:00.000Z"),
+            noInvalidDate: true,
+          })
+          .map((d) => d.toISOString().slice(0, 10)),
+        names: fc.array(displayNameArbitrary, { minLength: 6, maxLength: 6 }),
+        count: fc.integer({ min: 3, max: 6 }),
+      })
+      .map(({ merchant, amount, start, names, count }) =>
+        Array.from({ length: count }, (_, i) => ({
+          amount,
+          date: addUtcDays(start, i * 30),
+          normalisedMerchant: merchant,
+          displayName: names[i],
+        }))
+      );
+
+    const recordsArbitrary: fc.Arbitrary<DebitRecord[]> = fc
+      .tuple(
+        fc.array(seriesArbitrary, { minLength: 0, maxLength: 4 }),
+        fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 20 })
+      )
+      .map(([series, noise]) => [...series.flat(), ...noise]);
+
+    // Pair each array with a permutation of itself, drawn by fast-check so
+    // that runs are reproducible from the seed.
+    const withShuffleArbitrary = recordsArbitrary.chain((records) =>
+      fc.tuple(
+        fc.constant(records),
+        fc.shuffledSubarray(records, {
+          minLength: records.length,
+          maxLength: records.length,
+        })
+      )
+    );
+
+    fc.assert(
+      fc.property(withShuffleArbitrary, isoDateArbitrary, ([records, shuffled], refDate) => {
+        expect(shuffled).toHaveLength(records.length);
+        expect(detectHauntings(shuffled, refDate)).toEqual(
+          detectHauntings(records, refDate)
+        );
+      }),
+      { numRuns: 100 }
+    );
+  });
+});

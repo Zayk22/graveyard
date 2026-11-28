@@ -218,13 +218,13 @@ Implement two pure TypeScript modules — `alertParser` and `hauntingDetector` �
     - **Validates: Requirements 1.16**
 
 - [ ] 14. Write property-based tests — Haunting Detector
-  - [-] 14.1 Write Property 3 (haunting requires ≥3 qualifying charges) in `src/lib/hauntingDetector.property.test.ts`
+  - [x] 14.1 Write Property 3 (haunting requires ≥3 qualifying charges) in `src/lib/hauntingDetector.property.test.ts`
     - Build `debitRecordArbitrary`; generate arrays where every merchant group has 1–2 records
     - Assert `detectHauntings` returns `[]`
     - `{ numRuns: 100 }`
     - **Property 3: Haunting detection requires at least 3 qualifying charges**
     - **Validates: Requirements 3.3**
-  - [ ] 14.2 Write Property 4 (shuffle invariance) in `src/lib/hauntingDetector.property.test.ts`
+  - [-] 14.2 Write Property 4 (shuffle invariance) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: `fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 30 })`; apply Fisher-Yates shuffle inside the property
     - Assert shuffled and unshuffled calls produce hauntings with the same ids and values
     - `{ numRuns: 100 }`
