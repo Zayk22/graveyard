@@ -218,7 +218,7 @@ Implement two pure TypeScript modules — `alertParser` and `hauntingDetector` �
     - **Validates: Requirements 1.16**
 
 - [ ] 14. Write property-based tests — Haunting Detector
-  - [ ] 14.1 Write Property 3 (haunting requires ≥3 qualifying charges) in `src/lib/hauntingDetector.property.test.ts`
+  - [-] 14.1 Write Property 3 (haunting requires ≥3 qualifying charges) in `src/lib/hauntingDetector.property.test.ts`
     - Build `debitRecordArbitrary`; generate arrays where every merchant group has 1–2 records
     - Assert `detectHauntings` returns `[]`
     - `{ numRuns: 100 }`

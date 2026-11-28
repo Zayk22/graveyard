@@ -323,6 +323,13 @@
         "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
         "timestamp": 1795886719914
       }
+    ],
+    "14.1 Write Property 3 (haunting requires ≥3 qualifying charges) in `src/lib/hauntingDetector.property.test.ts`": [
+      {
+        "executionId": "4e7f3560-bdba-43b2-aa97-9fb69284671b",
+        "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
+        "timestamp": 1795894348295
+      }
     ]
   }
 }

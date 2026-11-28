@@ -1,0 +1,108 @@
+import { describe, it, expect } from "vitest";
+import * as fc from "fast-check";
+import { detectHauntings } from "./hauntingDetector";
+import type { DebitRecord } from "./types";
+
+// ── Shared arbitraries and helpers (reused by Properties 4 to 9) ────────────
+
+/** ISO-8601 date string (YYYY-MM-DD) between 2000-01-01 and 2099-12-31. */
+const isoDateArbitrary = fc
+  .date({
+    min: new Date("2000-01-01T00:00:00.000Z"),
+    max: new Date("2099-12-31T00:00:00.000Z"),
+    noInvalidDate: true,
+  })
+  .map((d) => d.toISOString().slice(0, 10));
+
+/** Add whole days to an ISO date using UTC arithmetic only. */
+function addUtcDays(iso: string, days: number): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+/**
+ * Start date for a 2-record group: 2000-01-01 to 2099-12-01, so that
+ * start + 30 days is still before 2100-12-31.
+ */
+const startDateForPairArbitrary = fc
+  .date({
+    min: new Date("2000-01-01T00:00:00.000Z"),
+    max: new Date("2099-12-01T00:00:00.000Z"),
+    noInvalidDate: true,
+  })
+  .map((d) => d.toISOString().slice(0, 10));
+
+/** Integer kobo amount. */
+const amountArbitrary = fc.integer({ min: 1, max: 100_000_000 });
+
+/** Clean, groupable merchant string. */
+const merchantArbitrary = fc.stringMatching(/^[a-z][a-z ]{1,20}$/);
+
+/** Display name, up to 60 characters. */
+const displayNameArbitrary = fc.string({ maxLength: 60 });
+
+/** A DebitRecord for a fixed merchant. */
+function debitRecordFor(normalisedMerchant: string): fc.Arbitrary<DebitRecord> {
+  return fc.record({
+    amount: amountArbitrary,
+    date: isoDateArbitrary,
+    normalisedMerchant: fc.constant(normalisedMerchant),
+    displayName: displayNameArbitrary,
+  });
+}
+
+/** A DebitRecord for any merchant. */
+const debitRecordArbitrary: fc.Arbitrary<DebitRecord> = merchantArbitrary.chain(
+  debitRecordFor
+);
+
+describe("hauntingDetector properties", () => {
+  // Feature: graveyard-core-logic, Property 3: Haunting detection requires at least 3 qualifying charges
+  // **Validates: Requirements 3.3**
+  it("Property 3: returns no hauntings when every merchant group has 1-2 records", () => {
+    // Distinct merchants, each with 1 record, or 2 records that look monthly:
+    // same amount, exactly 30 days apart, starting from a random date.
+    const monthlyPairFor = (merchant: string): fc.Arbitrary<DebitRecord[]> =>
+      fc
+        .record({
+          amount: amountArbitrary,
+          start: startDateForPairArbitrary,
+          name1: displayNameArbitrary,
+          name2: displayNameArbitrary,
+        })
+        .map(({ amount, start, name1, name2 }) => [
+          { amount, date: start, normalisedMerchant: merchant, displayName: name1 },
+          {
+            amount,
+            date: addUtcDays(start, 30),
+            normalisedMerchant: merchant,
+            displayName: name2,
+          },
+        ]);
+
+    const smallGroupsArbitrary = fc
+      .uniqueArray(
+        merchantArbitrary.chain((merchant) =>
+          fc.tuple(
+            fc.constant(merchant),
+            fc.oneof(
+              debitRecordFor(merchant).map((r) => [r]),
+              monthlyPairFor(merchant)
+            )
+          )
+        ),
+        { selector: ([merchant]) => merchant, minLength: 0, maxLength: 10 }
+      )
+      .map((groups) => groups.flatMap(([, records]) => records));
+
+    fc.assert(
+      fc.property(smallGroupsArbitrary, isoDateArbitrary, (records, refDate) => {
+        expect(detectHauntings(records, refDate)).toEqual([]);
+      }),
+      { numRuns: 100 }
+    );
+  });
+});
+
+// Keep the shared arbitrary referenced until later properties use it.
+void debitRecordArbitrary;
