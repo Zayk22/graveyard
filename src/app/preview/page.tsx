@@ -7,7 +7,10 @@ import type { Haunting } from "../../lib/types";
 import { ExorcisePanel } from "../../components/ExorcisePanel";
 import { Header } from "../../components/Header";
 import { Hero } from "../../components/Hero";
+import { GraveyardSection } from "../../components/GraveyardSection";
 import { Ledger } from "../../components/Ledger";
+import { PasteForm } from "../../components/PasteForm";
+import { UnreadableLines } from "../../components/UnreadableLines";
 import { Skyline } from "../../components/Skyline";
 import { UndoToast } from "../../components/UndoToast";
 import { useGraveyard } from "../../ui-logic/useGraveyard";
@@ -16,8 +19,7 @@ const SINK_MS = 600;
 
 export default function PreviewPage() {
   const yard = useGraveyard();
-  const { status, trySample, exorcise } = yard;
-  const seeded = useRef(false);
+  const { status, exorcise } = yard;
   const [sinkingId, setSinkingId] = useState<string | null>(null);
   const sinkingRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -26,13 +28,6 @@ export default function PreviewPage() {
   useEffect(() => {
     exorciseRef.current = exorcise;
   }, [exorcise]);
-
-  useEffect(() => {
-    if (status === "paste" && !seeded.current) {
-      seeded.current = true;
-      trySample();
-    }
-  }, [status, trySample]);
 
   useEffect(
     () => () => {
@@ -62,6 +57,23 @@ export default function PreviewPage() {
     return <main className="min-h-screen bg-dusk" />;
   }
 
+  if (status === "paste") {
+    const hasText = yard.state.alertsText.trim() !== "";
+    return (
+      <main className="min-h-screen bg-dusk">
+        <Header onReopenPaste={yard.reopenPaste} />
+        <PasteForm
+          key={hasText ? "reopen" : "first"}
+          initialText={yard.state.alertsText}
+          onSubmit={yard.submitText}
+          onTrySample={yard.trySample}
+          onCancel={hasText ? yard.cancelPaste : undefined}
+          error={yard.pasteError}
+        />
+      </main>
+    );
+  }
+
   const selected = yard.yard.stones.find(
     (s) => s.haunting.id === yard.selectedId,
   );
@@ -89,6 +101,11 @@ export default function PreviewPage() {
           </div>
         </div>
       ) : null}
+      <GraveyardSection
+        records={yard.yard.buried}
+        totals={yard.yard.buriedTotals}
+      />
+      <UnreadableLines unparseable={yard.unparseable} />
       <UndoToast toast={yard.toast} onUndo={yard.undo} />
     </main>
   );

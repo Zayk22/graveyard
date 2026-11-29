@@ -42,6 +42,7 @@ export interface GraveyardApi {
   exorcise: (haunting: Haunting) => void;
   undo: () => void;
   reopenPaste: () => void;
+  cancelPaste: () => void;
 }
 
 const EMPTY_STATE: StoredState = { version: 1, alertsText: "", exorcised: {} };
@@ -183,6 +184,11 @@ export function useGraveyard(): GraveyardApi {
     setPasting(true);
   }, []);
 
+  const cancelPaste = useCallback(() => {
+    setPasteError(null);
+    setPasting(false);
+  }, []);
+
   return {
     status,
     today,
@@ -199,5 +205,6 @@ export function useGraveyard(): GraveyardApi {
     exorcise,
     undo,
     reopenPaste,
+    cancelPaste,
   };
 }

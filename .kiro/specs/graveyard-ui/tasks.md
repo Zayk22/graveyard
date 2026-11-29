@@ -71,7 +71,7 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - Add the sink animation in `src/app/globals.css` (transform and opacity only, removed under reduced motion).
   - _Requirements: 5.1, 5.2, 5.3, 5.5, 5.6, 5.7, 12.3, 12.5_
 
-- [ ] 14. Graveyard, unreadable lines and paste form
+- [x] 14. Graveyard, unreadable lines and paste form
   - Create `src/components/GraveyardSection.tsx`, `src/components/UnreadableLines.tsx` (whole-input errors show only the Caretaker line and the plain reason, via `isWholeInputError`), `src/components/PasteForm.tsx` (first visit and paste more, with the privacy note and the three alert shapes).
   - _Requirements: 1.1, 1.3, 1.5, 6.1, 6.2, 6.3, 6.4, 8.1, 8.3, 8.4_
 
