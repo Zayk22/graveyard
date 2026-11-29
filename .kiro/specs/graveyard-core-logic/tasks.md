@@ -217,7 +217,7 @@ Implement two pure TypeScript modules — `alertParser` and `hauntingDetector` �
     - **Property 2: Parser never throws**
     - **Validates: Requirements 1.16**
 
-- [ ] 14. Write property-based tests — Haunting Detector
+- [x] 14. Write property-based tests — Haunting Detector
   - [x] 14.1 Write Property 3 (haunting requires ≥3 qualifying charges) in `src/lib/hauntingDetector.property.test.ts`
     - Build `debitRecordArbitrary`; generate arrays where every merchant group has 1–2 records
     - Assert `detectHauntings` returns `[]`
@@ -254,19 +254,19 @@ Implement two pure TypeScript modules — `alertParser` and `hauntingDetector` �
     - `{ numRuns: 100 }`
     - **Property 8: chargeCount equals sourceCharges.length**
     - **Validates: Requirements 3.15, 3.16**
-  - [-] 14.7 Write Property 9 (every haunting has ≥3 charges within tolerance) in `src/lib/hauntingDetector.property.test.ts`
+  - [x] 14.7 Write Property 9 (every haunting has ≥3 charges within tolerance) in `src/lib/hauntingDetector.property.test.ts`
     - Arbitrary: `fc.array(debitRecordArbitrary, { minLength: 0, maxLength: 30 })`
     - Assert every haunting: filtering `sourceCharges` to `amount` within ±10% of `typicalAmount` yields ≥3 records
     - `{ numRuns: 100 }`
     - **Property 9: Every haunting has at least 3 charges within tolerance**
     - **Validates: Requirements 3.3, 3.8**
 
-- [ ] 15. Final checkpoint — All tests pass
+- [x] 15. Final checkpoint — All tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 16. Add dev-time tooling
-  - [ ] 16.1 Add `"typecheck": "tsc --noEmit"` to the `scripts` section of `package.json`
-  - [ ] 16.2 Create a Kiro agent hook at `.kiro/hooks/test-on-save.json` that runs `npm test` whenever a file matching `src/lib/**` is saved (trigger: `PostFileSave`, matcher: `src/lib/`)
+- [x] 16. Add dev-time tooling
+  - [x] 16.1 Add `"typecheck": "tsc --noEmit"` to the `scripts` section of `package.json`
+  - [x] 16.2 Create a Kiro agent hook at `.kiro/hooks/test-on-save.json` that runs `npm test` whenever a file matching `src/lib/**` is saved (trigger: `PostFileSave`, matcher: `src/lib/`)
     - Hook JSON format: `{ "version": "v1", "hooks": [{ "name": "Run tests on lib save", "trigger": "PostFileSave", "matcher": "src/lib/", "action": { "type": "command", "command": "npm test" } }] }`
   - _Requirements: 5.1–5.3_
 

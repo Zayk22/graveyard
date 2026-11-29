@@ -401,6 +401,49 @@
         "executionId": "7a183e3c-1dfb-43aa-b0a8-772187155a93",
         "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
         "timestamp": 1795899118872
+      },
+      {
+        "executionId": "32fe4685-623d-46e3-ae20-6b41f1f994e4",
+        "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
+        "timestamp": 1795899853767
+      }
+    ],
+    "14. Write property-based tests — Haunting Detector": [
+      {
+        "executionId": "32fe4685-623d-46e3-ae20-6b41f1f994e4",
+        "chatSessionId": "sess_14f326c0-2c7c-4a7f-9166-0ee29d166fd9",
+        "timestamp": 1795899854009
+      }
+    ],
+    "16.1 Add `\"typecheck\": \"tsc --noEmit\"` to the `scripts` section of `package.json`": [
+      {
+        "executionId": "a74c1d3b-74e5-463b-89f7-d4c81c010214",
+        "chatSessionId": "sess_00e59415-4975-4dab-adae-781425d02095",
+        "timestamp": 1795900098749
+      },
+      {
+        "executionId": "a74c1d3b-74e5-463b-89f7-d4c81c010214",
+        "chatSessionId": "sess_00e59415-4975-4dab-adae-781425d02095",
+        "timestamp": 1795900146018
+      }
+    ],
+    "16.2 Create a Kiro agent hook at `.kiro/hooks/test-on-save.json` that runs `npm test` whenever a file matching `src/lib/**` is saved (trigger: `PostFileSave`, matcher: `src/lib/`)": [
+      {
+        "executionId": "8833c408-7fb9-4c38-90a1-3fd294b9a58a",
+        "chatSessionId": "sess_00e59415-4975-4dab-adae-781425d02095",
+        "timestamp": 1795901104609
+      },
+      {
+        "executionId": "8833c408-7fb9-4c38-90a1-3fd294b9a58a",
+        "chatSessionId": "sess_00e59415-4975-4dab-adae-781425d02095",
+        "timestamp": 1795901170890
+      }
+    ],
+    "16. Add dev-time tooling": [
+      {
+        "executionId": "8833c408-7fb9-4c38-90a1-3fd294b9a58a",
+        "chatSessionId": "sess_00e59415-4975-4dab-adae-781425d02095",
+        "timestamp": 1795901171466
       }
     ]
   }

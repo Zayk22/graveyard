@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests on lib save",
+      "trigger": "PostFileSave",
+      "matcher": "src[/\\\\]lib[/\\\\].*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node -e \"require('fs').writeFileSync('hook-ran.txt', new Date().toISOString())\""
+      },
+      "timeout": 120,
+      "enabled": true,
+      "description": "Temporary proof that the hook fires."
+    }
+  ]
+}
