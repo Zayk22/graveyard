@@ -112,6 +112,18 @@
         "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
         "timestamp": 1795950833203
       }
+    ],
+    "6.1 Create `src/ui-logic/storage.ts` with `STORAGE_KEY`, `serialise`, `parseStored`, `loadState`, `saveState`. Every storage access inside try/catch. Hand-written validation, no new library.": [
+      {
+        "executionId": "91c5fe25-ff71-415e-bf5f-a258b0507e89",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795950879323
+      },
+      {
+        "executionId": "91c5fe25-ff71-415e-bf5f-a258b0507e89",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795950957983
+      }
     ]
   }
 }
