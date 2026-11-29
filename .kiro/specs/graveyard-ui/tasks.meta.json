@@ -124,6 +124,32 @@
         "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
         "timestamp": 1795950957983
       }
+    ],
+    "6.2 Create `src/ui-logic/storage.test.ts` (missing, malformed, wrong version, blocked storage via a throwing stub) and `src/ui-logic/storage.property.test.ts` for Property 5.": [
+      {
+        "executionId": "4cfbbc5a-f631-4b05-b735-9837408d6b99",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795952147651
+      }
+    ],
+    "6. Storage": [
+      {
+        "executionId": "4cfbbc5a-f631-4b05-b735-9837408d6b99",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795952148048
+      }
+    ],
+    "7.1 Create `src/ui-logic/sampleAlerts.ts` with `generateSample(referenceDate)` following the table in the design document exactly. Seeded buried records: Hex Gaming Pass (monthly 100,000, paid 2,400,000, 24 charges, exorcised t - 24) and CryptNote (monthly 450,000, paid 2,250,000, 5 charges, exorcised t - 49).": [
+      {
+        "executionId": "e949c73c-af4a-40e3-a2c8-b088279b375d",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795952576128
+      },
+      {
+        "executionId": "e949c73c-af4a-40e3-a2c8-b088279b375d",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795952698450
+      }
     ]
   }
 }
