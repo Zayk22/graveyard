@@ -29,7 +29,7 @@ Parser reason to plain text shown to the user:
 - missing merchant: "No merchant name found"
 - ambiguous alert type: "Looks like both a debit and a credit"
 - unrecognised format: "Does not look like a debit alert"
-- input too large: "That is too much text. Paste fewer alerts."
+- input too large: "That is too much text. Paste fewer alerts." (returned by `parseAlerts` as a single entry in `unparseable`, with `records` empty; see design Error Handling)
 - invalid reference date, internal error, or any unknown reason: "Something went wrong. Try again."
 
 ## Stone states
@@ -43,7 +43,7 @@ The Caretaker is dry, brief and useful. First person, plain words, no exclamatio
 
 Exact copy:
 - Headline: "You are haunted for {monthly} a month." Zero state: "Nothing is haunting you."
-- Sub line: "That is {yearly} a year, across {count word} charges. {lapsed sentence}"
+- Sub line: "That is {yearly} a year, across {count word} charges. {lapsed sentence}". When the count is one, it says "across one charge" instead.
   - lapsed sentence: for one, "One has gone quiet and is not counted."; for several, "{Count word} have gone quiet and are not counted." (for example "Two have gone quiet and are not counted."). Omit it when none are lapsed.
 - Hero caretaker line, with a risen stone: "I counted them twice. One came back after you exorcised it. Pick a stone and I will show you the charges behind it."
 - Hero caretaker line, without: "I counted them twice. Pick a stone and I will show you the charges behind it."
@@ -56,18 +56,19 @@ Exact copy:
 
 Epitaphs are generated from data by a pure function, never typed by hand:
 - active: "Here lies {paid}, taken by {name} in {n} charges. {tail}" with tail by interval: weekly "It strikes every week.", monthly "It is still breathing.", yearly "It only wakes once a year."
-- lapsed: "Here lies {paid}, taken by {name} in {n} charges. Went quiet on {D Mon}. Resting, or hiding?"
+- lapsed: "Here lies {paid}, taken by {name} in {n} charges. Went quiet on {D Mon}. Resting, or hiding?" where {D Mon} is the haunting's `nextExpectedDate`.
 - risen: "It came back. Charged again {days} days after you exorcised it." One day: "1 day".
 - buried card: "Took {paid} in {n} charges. Takes nothing now."
 `{paid}` is the sum of all source charges, formatted with formatNaira. Use "1 charge" for one.
 
-## Design tokens (define once, in CSS variables and the Tailwind theme; no hard-coded hex in components)
+## Design tokens
+Colour tokens are defined in `src/app/globals.css` (CSS variables and the Tailwind theme). `src/ui-logic/tokens.ts` mirrors them only for the contrast tests, and a unit test checks that every hex in it appears in `globals.css`. Components never hard-code hex.
 - dusk #231F38 (page), soil #15121D (below ground), panel #1C1928, grave #2D2A3D
 - limestone #CBCEC4 (stone, main text), stone-ink #26252E (text on stone)
 - lamp #F2B45E (lit window, Caretaker text, focus ring), zobo #B3265A (danger, risen, exorcise button), zobo-text #F29DB8 (text on dark for risen notes), moss #5E7A5B (ground line), fog #A9AEC4 (muted text)
 - Fonts via next/font: Marcellus (headings, stone names, Caretaker, epitaphs), Hanken Grotesk (everything else). Tabular numerals for every amount.
 - Shape: stones are arches with three shape variants chosen by index. Cards 14px radius. Controls 10px radius. Pills 9999px.
-- Stone height in px = 232 + (monthlyKobo / maxMonthlyKobo) * 170.
+- Stone height in px = 232 + (monthlyKobo / maxMonthlyKobo) * 170. `maxMonthlyKobo` is the maximum `estimatedMonthlyCost` over all stones drawn in the yard (active, lapsed and risen).
 
 ## Behaviour rules
 - All money is shown with formatNaira only. Never format money by hand.
@@ -77,7 +78,7 @@ Epitaphs are generated from data by a pure function, never typed by hand:
 - Persist to localStorage under the key "graveyard:v1". Every read and write is inside try/catch. The app must work when storage is blocked.
 - A haunting is risen when it was exorcised and its lastChargeDate is later than the exorcise date. Re-exorcising sets the exorcise date to today.
 - "Try with made-up alerts" generates sample alerts relative to today so they are never stale, and seeds a small graveyard.
-- Exorcise is a one-second press-and-hold with a progress bar. The keyboard alternative: Enter opens a confirm dialog. Undo is available for 8 seconds in a toast.
+- Exorcise is a one-second press-and-hold with a progress bar. The keyboard alternative: Enter or Space opens a confirm dialog. Undo is available for 8 seconds in a toast.
 - Accessibility: visible focus rings (lamp), text contrast of at least 4.5:1, 44px minimum touch targets, every stone reachable by keyboard with aria-pressed, aria-live on the toast, real buttons.
 - Motion: exactly two. The stones rise once on first load. The stone sinks when exorcised. Both respect prefers-reduced-motion (no motion, instant swap).
 - Layout: mobile first at 360 and 390 wide, then 768 and 1280. Stones scroll sideways on small screens. The ledger stacks above the exorcise panel.
@@ -86,4 +87,9 @@ Epitaphs are generated from data by a pure function, never typed by hand:
 - No real bank data, no accounts, no network calls with user data.
 - No generic card grids, no gradient washes, no glassmorphism, no emoji, no icon library. The only icons are the lantern, the lock and the stone mark, hand-written inline SVG.
 - Do not draw a mascot. The Caretaker is text and a lantern icon only.
-- Do not change anything in `src/lib/`. The UI imports only from `src/lib/index.ts` (parseAlerts, detectHauntings, formatNaira and the exported types).
+- Do not change anything in `src/lib/`.
+
+## Imports
+- Functions (`parseAlerts`, `detectHauntings`, `formatNaira`) come from `src/lib/index.ts`.
+- Types come from `import type { DebitRecord, UnparseableMessage, Interval, Haunting, HauntingStatus } from "../lib/types"` (adjust the relative depth to the file). Never use the `@/` alias, because vitest has no alias.
+- All imports in `src/ui-logic` and `src/components` are relative.

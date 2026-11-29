@@ -44,7 +44,7 @@ The visual design is in the Graveyard UI design boards. The vocabulary, tokens, 
 2. THE yearly total SHALL equal the monthly total in kobo multiplied by 12, as an integer.
 3. THE headline SHALL read "You are haunted for {monthly} a month." with the amount from `formatNaira`.
 4. WHEN there are no active or risen hauntings, THE headline SHALL read "Nothing is haunting you." and the yearly line SHALL be omitted.
-5. THE sub line SHALL read "That is {yearly} a year, across {count word} charges." where the count word is spelled out for 1 to 10 and digits above 10, and "charge" is singular for one.
+5. THE sub line SHALL read "That is {yearly} a year, across {count word} charges." where the count word is spelled out for 1 to 10 and digits above 10, and "charge" is singular for one (the sub line then reads "across one charge").
 6. WHEN at least one haunting is lapsed, THE sub line SHALL add "One has gone quiet and is not counted." for one, or "{Count word} have gone quiet and are not counted." for several.
 7. WHEN at least one haunting is risen, THE Caretaker hero line SHALL be the risen variant defined in the steering file. Otherwise it SHALL be the plain variant.
 
@@ -56,9 +56,9 @@ The visual design is in the Graveyard UI design boards. The vocabulary, tokens, 
 
 1. THE yard SHALL show one stone per haunting that is active, lapsed or risen, in the order returned by `detectHauntings`.
 2. EACH stone SHALL show a window, the display name, the typical monthly cost from `formatNaira`, and the billing line ("a month", or "a month, billed {typical amount} every week" or "every year").
-3. THE stone height in pixels SHALL equal 232 plus (its monthly kobo divided by the largest monthly kobo in the yard) times 170, rounded.
+3. THE stone height in pixels SHALL equal 232 plus (its monthly kobo divided by the largest monthly kobo over all stones drawn in the yard, active, lapsed and risen) times 170, rounded.
 4. THE window SHALL be lit (lamp) for active, dark for lapsed, and zobo for risen.
-5. A lapsed stone SHALL be grey and SHALL show "Went quiet {D Mon}". A risen stone SHALL show the badge "It came back".
+5. A lapsed stone SHALL be grey and SHALL show "Went quiet {D Mon}", using the haunting's `nextExpectedDate`. A risen stone SHALL show the badge "It came back".
 6. EACH stone SHALL be a real button with `aria-pressed` reflecting selection, reachable and operable by keyboard, with a visible focus ring.
 7. WHEN a stone is selected, THE ledger and exorcise panel SHALL show that haunting. THE first stone SHALL be selected by default.
 8. THE stones SHALL use three shape variants by index.
@@ -125,6 +125,7 @@ The visual design is in the Graveyard UI design boards. The vocabulary, tokens, 
 2. THE plain reason SHALL come from the reason mapping in the steering file. FOR any reason not in the mapping, THE app SHALL show "Something went wrong. Try again."
 3. THE app SHALL never show raw internal error text.
 4. WHEN there are none, THE section SHALL NOT be shown.
+5. WHEN `parseAlerts` returns a whole-input error (a single unparseable entry with reason "input too large" or "invalid reference date" and empty `rawText`), THE section SHALL show only the Caretaker line and the plain reason, without the count heading, "Line 1" or an excerpt.
 
 ### Requirement 9: Persistence
 

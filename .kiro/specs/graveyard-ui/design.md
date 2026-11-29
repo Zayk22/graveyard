@@ -14,6 +14,8 @@ Data flow:
 
 All field names for `Haunting`, `DebitRecord` and `UnparseableMessage` are taken from `src/lib/types.ts`. Read that file before writing any code that touches them.
 
+Imports: functions (`parseAlerts`, `detectHauntings`, `formatNaira`) come from `src/lib/index.ts`. Types come from `import type { DebitRecord, UnparseableMessage, Interval, Haunting, HauntingStatus } from "../lib/types"` (relative path, never the `@/` alias, because vitest has no alias). All imports in `src/ui-logic` and `src/components` are relative.
+
 ## Architecture
 
 ```
@@ -21,7 +23,7 @@ src/
   app/
     layout.tsx            fonts (next/font), metadata, <html lang="en">
     page.tsx              client page: wires the hook to the components
-    globals.css           tokens as CSS variables, Tailwind theme, keyframes, reduced motion
+    globals.css           colour tokens (source of truth) as CSS variables and an @theme block, keyframes, reduced motion
   components/
     Caretaker.tsx         lantern icon + one line of text
     Header.tsx            logo mark, "Paste more alerts"
@@ -39,16 +41,16 @@ src/
   ui-logic/
     types.ts              StoneState, ExorcisedRecord, StoredState, StoneView, YardView
     dates.ts              todayUtcIso, formatDay, daysBetween, addDays
-    reasons.ts            reasonText, countWord
-    yard.ts               classify, buildYard, totals, stone height, tolerance check
+    reasons.ts            reasonText, countWord, isWholeInputError
+    yard.ts               classify, buildYard, totals, stone height, tolerance check, applyExorcise, undoExorcise
     epitaph.ts            epitaph and buried epitaph
-    copy.ts               headline, sub line, Caretaker lines (pure string builders)
+    copy.ts               headline, sub line, Caretaker lines, billingLine, ledgerSummary (pure string builders)
     storage.ts            STORAGE_KEY, serialise, parseStored, load, save
     sampleAlerts.ts       generateSample(referenceDate)
     holdProgress.ts       holdProgress(elapsedMs)
-    tokens.ts             token values and the list of text/background pairs
+    tokens.ts             mirror of the colour tokens, only for the contrast tests, plus the text/background pairs
     contrast.ts           contrastRatio(hexA, hexB)
-    useGraveyard.ts       React hook: state, actions (submit, trySample, exorcise, undo)
+    useGraveyard.ts       React hook: state, actions (submit, trySample, exorcise, undo). Calls applyExorcise and undoExorcise only; no exorcise logic of its own
 ```
 
 Tests sit next to the files they test (`*.test.ts`, and `*.property.test.ts` for fast-check).
@@ -107,6 +109,8 @@ export function addDays(iso: string, days: number): string;
 // reasons.ts
 export function reasonText(reason: string): string;        // unknown -> "Something went wrong. Try again."
 export function countWord(n: number): string;              // "one".."ten", then digits
+// True for the whole-input errors returned by parseAlerts: reason is "input too large" or "invalid reference date".
+export function isWholeInputError(u: UnparseableMessage): boolean;
 
 // yard.ts
 export function classify(h: Haunting, rec: ExorcisedRecord | undefined): 'active' | 'lapsed' | 'risen' | 'buried';
@@ -114,6 +118,10 @@ export function isOutsideTolerance(amountKobo: number, typicalKobo: number): boo
 export function stoneHeight(monthlyKobo: number, maxMonthlyKobo: number): number;     // 232 + ratio * 170, rounded
 export function buildYard(hauntings: Haunting[], exorcised: Record<string, ExorcisedRecord>): YardView;
 export function makeExorcisedRecord(h: Haunting, referenceDate: string): ExorcisedRecord;
+// Returns a new StoredState with exorcised[h.id] = makeExorcisedRecord(h, today). Replaces any existing record (re-exorcise sets the date to today). Does not mutate state.
+export function applyExorcise(state: StoredState, h: Haunting, today: string): StoredState;
+// Returns { ...state, exorcised: previous.exorcised }. `previous` is the StoredState captured before applyExorcise. Does not mutate either argument.
+export function undoExorcise(state: StoredState, previous: StoredState): StoredState;
 
 // epitaph.ts
 export function epitaph(h: Haunting, state: StoneState, exorcisedOn?: string): string;
@@ -121,10 +129,12 @@ export function buriedEpitaph(rec: ExorcisedRecord): string;
 
 // copy.ts
 export function headline(totals: YardView['totals']): string;
-export function subLine(totals: YardView['totals']): string | null;
+export function subLine(totals: YardView['totals']): string | null;  // "across one charge" when activeCount is 1, else "across {count word} charges"
 export function heroCaretaker(totals: YardView['totals']): string;
 export function unreadableLine(count: number): string;
 export function toastText(name: string): string;
+export function billingLine(h: Haunting): string;                    // requirement 3.2: "a month", or "a month, billed {typical amount} every week" / "every year"
+export function ledgerSummary(h: Haunting): string;                  // requirement 4.3: charge count, typical amount, and "One charge was different and is left out of the pattern" for out-of-tolerance charges (uses isOutsideTolerance)
 
 // storage.ts
 export const STORAGE_KEY = 'graveyard:v1';
@@ -151,7 +161,9 @@ export const TEXT_PAIRS: ReadonlyArray<{ name: string; fg: string; bg: string }>
 - Record exists and `lastChargeDate` is on or before `exorcisedOn`: `buried`.
 - A record whose id is not in the detected hauntings is buried and comes from the stored snapshot.
 
-`epitaph` templates are exactly those in the steering file. `paid` is the sum of all `sourceCharges` amounts for active and lapsed, formatted with `formatNaira`. For risen, days = `daysBetween(exorcisedOn, first source charge date after exorcisedOn)`.
+`epitaph` templates are exactly those in the steering file. `paid` is the sum of all `sourceCharges` amounts for active and lapsed, formatted with `formatNaira`. For lapsed, "Went quiet on {D Mon}" uses the haunting's `nextExpectedDate`. For risen, days = `daysBetween(exorcisedOn, first source charge date after exorcisedOn)`.
+
+Stone height: `maxMonthlyKobo` passed to `stoneHeight` is the maximum `estimatedMonthlyCost` over all stones drawn in the yard (active, lapsed and risen). Buried hauntings are not drawn and are excluded. If the maximum is 0 there are no stones to size.
 
 Sample generator (all by UTC day arithmetic from the Reference date `t`, amounts in kobo, gaps: weekly 7, monthly 30, yearly 365 days):
 
@@ -165,7 +177,7 @@ Sample generator (all by UTC day arithmetic from the Reference date `t`, amounts
 | OldMoon VPN | monthly | 5 at 300,000 | t - 75 | lapsed |
 | GrimVault Backup | yearly | 4 at 1,200,000 | t - 120 | |
 
-Alert shapes rotate across A (`Amt/Desc/Date`, DD/MM/YYYY), B (one line, DD/MM/YYYY) and C (`Amount/Description/Value Date`, ISO). Add one credit alert, one USD alert and one non-alert line. Seeded buried records: Hex Gaming Pass (monthly 100,000, paid 2,400,000, 2 charges, exorcised t - 24) and CryptNote (monthly 450,000, paid 2,250,000, 5 charges, exorcised t - 49).
+Alert shapes rotate across A (`Amt/Desc/Date`, DD/MM/YYYY), B (one line, DD/MM/YYYY) and C (`Amount/Description/Value Date`, ISO). Add one credit alert, one USD alert and one non-alert line. Seeded buried records: Hex Gaming Pass (monthly 100,000, paid 2,400,000, 24 charges, exorcised t - 24) and CryptNote (monthly 450,000, paid 2,250,000, 5 charges, exorcised t - 49).
 
 `HoldButton` behaviour: on `pointerdown` start a `requestAnimationFrame` loop that sets progress from `holdProgress(elapsed)`; at 1 call `onComplete`; on `pointerup`, `pointercancel` or `pointerleave` cancel and reset. On `keydown` Enter or Space, prevent the default and open the native `<dialog>`; never start a timer for keyboard. The progress bar is a `transform: scaleX()` on a pseudo-element or span.
 
@@ -189,13 +201,13 @@ Property-based tests use fast-check. Dates are generated between 2000-01-01 and 
 10. **Stone height is bounded.** For any monthly and max kobo with `0 <= monthly <= max` and `max > 0`, `stoneHeight` is an integer between 232 and 402 inclusive. (3.3)
 11. **Contrast.** Every pair in `TEXT_PAIRS` has `contrastRatio >= 4.5`. (12.4)
 
-Unit tests cover: `isOutsideTolerance` boundaries (exactly 10% is inside), `countWord`, headline and sub line copy for 0, 1 and several hauntings, `makeExorcisedRecord` values, undo restoring the previous record, and `reasonText` for every reason in the steering file.
+Unit tests cover: `isOutsideTolerance` boundaries (exactly 10% is inside), `countWord`, headline and sub line copy for 0, 1 ("across one charge") and several hauntings, `makeExorcisedRecord` values, `applyExorcise` then `undoExorcise` restoring the previous state exactly, undo after a re-exorcise restoring the earlier exorcise date, `billingLine` for weekly, monthly and yearly, `ledgerSummary` with and without an out-of-tolerance charge, the lapsed epitaph using `nextExpectedDate`, `isWholeInputError`, `reasonText` for every reason in the steering file, and a test that reads `src/app/globals.css` as text and asserts every hex in `tokens.ts` appears in it.
 
 ## Error Handling
 
 - Storage blocked or full: swallow the error, keep working in memory, show nothing.
 - Corrupt storage: treated as empty.
-- `parseAlerts` returns an error reason for the whole input (for example input too large): show it in the unreadable section using `reasonText`, with no stones.
+- Whole-input errors. `parseAlerts` has no separate error field. For "input too large" (text over 200,000 characters) and "invalid reference date" it returns the normal `ParseResult` shape: `{ records: [], unparseable: [{ lineNumber: 1, reason: "input too large" | "invalid reference date", rawText: "" }] }`, exactly one entry. The UI code path: after `parseAlerts`, `isWholeInputError(u)` is true for an entry whose reason is one of those two strings and whose `rawText` is `""`. When the list contains such an entry, `UnreadableLines` shows only the Caretaker line and `reasonText(reason)` ("That is too much text. Paste fewer alerts." or "Something went wrong. Try again."). It does not show the "{n} alerts could not be read" heading, "Line 1" or an excerpt. No stones are drawn because `records` is empty, and the stored alert text is kept so the person can edit it. An "internal error" entry can also have `lineNumber: 1` and `rawText: ""`, but it is shown as a normal row.
 - A haunting whose data would break rendering (for example no source charges): skip that stone rather than crash. Do not throw from render code.
 - Dialog not supported: fall back to `window.confirm`. Do not add a library.
 
@@ -204,3 +216,4 @@ Unit tests cover: `isOutsideTolerance` boundaries (exactly 10% is inside), `coun
 - Vitest for unit tests, fast-check for properties (minimum 100 runs each).
 - No component rendering tests and no Playwright in this spec. UI behaviour is checked by hand against the design boards.
 - The developer runs `npx tsc --noEmit` and `npm test`. The agent runs no shell commands.
+- The project uses Tailwind 4.3.3 and fast-check ^4.11.0 (both installed). Theme tokens go in an `@theme` block in `src/app/globals.css`; there is no `tailwind.config.ts`.
