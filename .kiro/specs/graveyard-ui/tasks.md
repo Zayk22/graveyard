@@ -27,7 +27,7 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
     - _Requirements: 2.1, 2.2, 3.3, 7.1, 7.4_
 
 - [ ] 5. Epitaphs and copy
-  - [ ] 5.1 Create `src/ui-logic/epitaph.ts` and `src/ui-logic/copy.ts` using the exact templates in the steering file and `formatNaira` for all money. The lapsed epitaph uses `nextExpectedDate` for "Went quiet on {D Mon}". The sub line says "across one charge" for a count of one. In `src/ui-logic/copy.ts` also add `billingLine(haunting)` (the stone billing line, requirement 3.2) and `ledgerSummary(hauntings)` (requirement 4.3), as specified in the design.
+  - [x] 5.1 Create `src/ui-logic/epitaph.ts` and `src/ui-logic/copy.ts` using the exact templates in the steering file and `formatNaira` for all money. The lapsed epitaph uses `nextExpectedDate` for "Went quiet on {D Mon}". The sub line says "across one charge" for a count of one. In `src/ui-logic/copy.ts` also add `billingLine(haunting)` (the stone billing line, requirement 3.2) and `ledgerSummary(hauntings)` (requirement 4.3), as specified in the design.
     - _Requirements: 2.3, 2.4, 2.5, 2.6, 2.7, 3.2, 4.2, 4.3, 5.6, 6.2, 7.3, 8.1_
   - [ ] 5.2 Create `src/ui-logic/epitaph.test.ts`, `src/ui-logic/copy.test.ts` (0, 1 and several hauntings; "across one charge"; one and several lapsed; risen variant; "1 charge" and "1 day" singulars; `billingLine` for monthly, weekly and yearly; `ledgerSummary` with no out-of-tolerance charge and with one) and `src/ui-logic/epitaph.property.test.ts` for Property 8.
     - _Requirements: 2.3, 4.2, 7.3_
