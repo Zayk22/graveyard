@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --dusk: #231f38;
+  --soil: #15121d;
+  --panel: #1c1928;
+  --grave: #2d2a3d;
+  --limestone: #cbcec4;
+  --stone-ink: #26252e;
+  --lamp: #f2b45e;
+  --zobo: #b3265a;
+  --zobo-text: #f29db8;
+  --moss: #5e7a5b;
+  --fog: #a9aec4;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-dusk: var(--dusk);
+  --color-soil: var(--soil);
+  --color-panel: var(--panel);
+  --color-grave: var(--grave);
+  --color-limestone: var(--limestone);
+  --color-stone-ink: var(--stone-ink);
+  --color-lamp: var(--lamp);
+  --color-zobo: var(--zobo);
+  --color-zobo-text: var(--zobo-text);
+  --color-moss: var(--moss);
+  --color-fog: var(--fog);
+
+  --font-heading: var(--font-marcellus), serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+  --radius-pill: var(--radius-pill);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stones rise once on first load. Stagger with an inline animation-delay. */
+.rise {
+  animation: rise 800ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--dusk);
+  color: var(--limestone);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
 }

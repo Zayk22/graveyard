@@ -2,7 +2,7 @@
 
 Rules for every task: functions come from `src/lib/index.ts` and types from `../lib/types` (relative paths, never the `@/` alias); do not run any shell command; only create or edit the files named in the task; never edit `src/lib/`; never weaken a failing test, report the counterexample instead. The developer runs `npx tsc --noEmit` and `npm test`.
 
-- [ ] 1. Design tokens, fonts and global styles
+- [x] 1. Design tokens, fonts and global styles
   - The project uses Tailwind 4 (4.3.3), so there is no `tailwind.config.ts`. Edit `src/app/globals.css` to define every token from `.kiro/steering/graveyard-ui.md` once as CSS variables and in an `@theme` block (colours, fonts, radii), plus the `rise` keyframes (800 ms, staggered by an inline delay) and a `prefers-reduced-motion` rule that removes it.
   - Edit `src/app/layout.tsx` to load Marcellus and Hanken Grotesk with `next/font/google` (latin subset, `display: swap`), set `<html lang="en">`, the page title "Graveyard" and a description.
   - Add base styles: dusk background, limestone text, lamp focus ring on `:focus-visible`, `font-variant-numeric: tabular-nums` for a `.num` class.
