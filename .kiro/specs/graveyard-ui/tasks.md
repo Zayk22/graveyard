@@ -57,7 +57,7 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - Create `src/ui-logic/useGraveyard.ts`: React hook holding stored state, computing the Reference date once per render pass with `todayUtcIso`, running `parseAlerts`, `detectHauntings` and `buildYard`, and exposing `submitText`, `trySample`, `exorcise`, `undo`, `selectedId`, `select`, `reopenPaste`. `exorcise` and `undo` only call `applyExorcise` and `undoExorcise` from `yard.ts` (keeping the previous state for undo) and contain no exorcise logic of their own. Persist with `saveState` after changes. Load with `loadState` after mount so server and client render match.
   - _Requirements: 1.2, 1.3, 1.4, 5.4, 5.7, 5.8, 9.1, 9.4, 10.1_
 
-- [ ] 11. Core components
+- [x] 11. Core components
   - Create `src/components/icons.tsx` (lantern, lock, stone mark), `src/components/Caretaker.tsx`, `src/components/Stone.tsx`, `src/components/Skyline.tsx` (row of stones, three shape variants, moss ground line, fog behind the stones, moon hidden below 760 px, staggered rise).
   - Follow the design boards "The yard, with hauntings" and "On a phone".
   - _Requirements: 3.1, 3.2, 3.4, 3.5, 3.6, 3.8, 3.9, 12.2, 12.3, 12.6_
