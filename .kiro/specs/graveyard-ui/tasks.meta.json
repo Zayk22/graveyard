@@ -164,6 +164,37 @@
         "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
         "timestamp": 1795953689847
       }
+    ],
+    "8.1 Create `src/ui-logic/holdProgress.ts`, `src/ui-logic/tokens.ts` (token values and `TEXT_PAIRS` for every text and background pair the design uses) and `src/ui-logic/contrast.ts`.": [
+      {
+        "executionId": "39df36c1-b16d-4cd8-ba74-5673296b4f30",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795953879307
+      },
+      {
+        "executionId": "39df36c1-b16d-4cd8-ba74-5673296b4f30",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795953957004
+      }
+    ],
+    "8.2 Create `src/ui-logic/holdProgress.property.test.ts` (Property 9) and `src/ui-logic/contrast.property.test.ts` (Property 11). Also create `src/ui-logic/tokens.test.ts`, a unit test that reads `src/app/globals.css` as text (with `node:fs`) and asserts every hex in `tokens.ts` appears in it, compared case-insensitively.": [
+      {
+        "executionId": "165989c2-d2a0-4d7f-ad1c-2dda57b8118f",
+        "chatSessionId": "sess_e8a1178e-bfcb-41c7-88cd-0c6c8000f68b",
+        "timestamp": 1795954172841
+      },
+      {
+        "executionId": "165989c2-d2a0-4d7f-ad1c-2dda57b8118f",
+        "chatSessionId": "sess_e8a1178e-bfcb-41c7-88cd-0c6c8000f68b",
+        "timestamp": 1795954200308
+      }
+    ],
+    "8. Hold progress, tokens and contrast": [
+      {
+        "executionId": "165989c2-d2a0-4d7f-ad1c-2dda57b8118f",
+        "chatSessionId": "sess_e8a1178e-bfcb-41c7-88cd-0c6c8000f68b",
+        "timestamp": 1795954200875
+      }
     ]
   }
 }

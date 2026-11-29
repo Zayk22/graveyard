@@ -44,10 +44,10 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - [x] 7.2 Create `src/ui-logic/sampleAlerts.test.ts` with unit tests for one fixed reference date and `src/ui-logic/sampleAlerts.property.test.ts` for Property 7. If the property fails, report the counterexample and do not change the expectation.
     - _Requirements: 11.1, 11.2, 11.3_
 
-- [ ] 8. Hold progress, tokens and contrast
-  - [ ] 8.1 Create `src/ui-logic/holdProgress.ts`, `src/ui-logic/tokens.ts` (token values and `TEXT_PAIRS` for every text and background pair the design uses) and `src/ui-logic/contrast.ts`.
+- [x] 8. Hold progress, tokens and contrast
+  - [x] 8.1 Create `src/ui-logic/holdProgress.ts`, `src/ui-logic/tokens.ts` (token values and `TEXT_PAIRS` for every text and background pair the design uses) and `src/ui-logic/contrast.ts`.
     - _Requirements: 5.2, 12.4_
-  - [ ] 8.2 Create `src/ui-logic/holdProgress.property.test.ts` (Property 9) and `src/ui-logic/contrast.property.test.ts` (Property 11). Also create `src/ui-logic/tokens.test.ts`, a unit test that reads `src/app/globals.css` as text (with `node:fs`) and asserts every hex in `tokens.ts` appears in it, compared case-insensitively.
+  - [x] 8.2 Create `src/ui-logic/holdProgress.property.test.ts` (Property 9) and `src/ui-logic/contrast.property.test.ts` (Property 11). Also create `src/ui-logic/tokens.test.ts`, a unit test that reads `src/app/globals.css` as text (with `node:fs`) and asserts every hex in `tokens.ts` appears in it, compared case-insensitively.
     - _Requirements: 5.2, 12.1, 12.4_
 
 - [ ] 9. Checkpoint, logic complete
