@@ -98,6 +98,20 @@
         "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
         "timestamp": 1795949344562
       }
+    ],
+    "5.2 Create `src/ui-logic/epitaph.test.ts`, `src/ui-logic/copy.test.ts` (0, 1 and several hauntings; \"across one charge\"; one and several lapsed; risen variant; \"1 charge\" and \"1 day\" singulars; `billingLine` for monthly, weekly and yearly; `ledgerSummary` with no out-of-tolerance charge and with one) and `src/ui-logic/epitaph.property.test.ts` for Property 8.": [
+      {
+        "executionId": "68ebbe50-1590-4932-8f17-fe6347983983",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795950833019
+      }
+    ],
+    "5. Epitaphs and copy": [
+      {
+        "executionId": "68ebbe50-1590-4932-8f17-fe6347983983",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795950833203
+      }
     ]
   }
 }
