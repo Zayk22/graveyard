@@ -12,6 +12,37 @@
         "chatSessionId": "sess_76f1325d-8dda-461a-a059-787afd8559f1",
         "timestamp": 1795945050922
       }
+    ],
+    "2.1 Create `src/ui-logic/dates.ts` with `todayUtcIso`, `formatDay`, `daysBetween`, `addDays` using `Date.UTC` day numbers only. No local-time functions.": [
+      {
+        "executionId": "574b5042-c1dd-432a-9dad-a46b13b31de3",
+        "chatSessionId": "sess_76f1325d-8dda-461a-a059-787afd8559f1",
+        "timestamp": 1795945666107
+      },
+      {
+        "executionId": "574b5042-c1dd-432a-9dad-a46b13b31de3",
+        "chatSessionId": "sess_76f1325d-8dda-461a-a059-787afd8559f1",
+        "timestamp": 1795945706814
+      }
+    ],
+    "2.2 Create `src/ui-logic/dates.test.ts` with unit tests (month boundaries, leap days, year ends) and `src/ui-logic/dates.property.test.ts` for Property 4.": [
+      {
+        "executionId": "8c266a69-0885-4762-8ea8-74001575ecae",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795945787602
+      },
+      {
+        "executionId": "8c266a69-0885-4762-8ea8-74001575ecae",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795945832084
+      }
+    ],
+    "2. Date helpers": [
+      {
+        "executionId": "8c266a69-0885-4762-8ea8-74001575ecae",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795945833182
+      }
     ]
   }
 }

@@ -8,10 +8,10 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - Add base styles: dusk background, limestone text, lamp focus ring on `:focus-visible`, `font-variant-numeric: tabular-nums` for a `.num` class.
   - _Requirements: 12.1, 12.3, 12.5_
 
-- [ ] 2. Date helpers
-  - [ ] 2.1 Create `src/ui-logic/dates.ts` with `todayUtcIso`, `formatDay`, `daysBetween`, `addDays` using `Date.UTC` day numbers only. No local-time functions.
+- [x] 2. Date helpers
+  - [x] 2.1 Create `src/ui-logic/dates.ts` with `todayUtcIso`, `formatDay`, `daysBetween`, `addDays` using `Date.UTC` day numbers only. No local-time functions.
     - _Requirements: 10.1, 10.2, 10.3_
-  - [ ] 2.2 Create `src/ui-logic/dates.test.ts` with unit tests (month boundaries, leap days, year ends) and `src/ui-logic/dates.property.test.ts` for Property 4.
+  - [x] 2.2 Create `src/ui-logic/dates.test.ts` with unit tests (month boundaries, leap days, year ends) and `src/ui-logic/dates.property.test.ts` for Property 4.
     - _Requirements: 10.2, 10.3_
 
 - [ ] 3. Reasons and count words
