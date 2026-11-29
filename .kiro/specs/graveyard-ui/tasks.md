@@ -15,7 +15,7 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
     - _Requirements: 10.2, 10.3_
 
 - [ ] 3. Reasons and count words
-  - [ ] 3.1 Create `src/ui-logic/reasons.ts` with `reasonText` (mapping from the steering file, unknown reason to the fallback), `countWord` and `isWholeInputError` (true when the reason is "input too large" or "invalid reference date" and `rawText` is empty).
+  - [x] 3.1 Create `src/ui-logic/reasons.ts` with `reasonText` (mapping from the steering file, unknown reason to the fallback), `countWord` and `isWholeInputError` (true when the reason is "input too large" or "invalid reference date" and `rawText` is empty).
     - _Requirements: 2.5, 8.2, 8.5_
   - [ ] 3.2 Create `src/ui-logic/reasons.test.ts` (every reason in the steering file, `countWord` 1 to 12, `isWholeInputError` for both whole-input reasons, for "internal error" and for an ordinary row) and `src/ui-logic/reasons.property.test.ts` for Property 6.
     - _Requirements: 8.2_

@@ -43,6 +43,18 @@
         "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
         "timestamp": 1795945833182
       }
+    ],
+    "3.1 Create `src/ui-logic/reasons.ts` with `reasonText` (mapping from the steering file, unknown reason to the fallback), `countWord` and `isWholeInputError` (true when the reason is \"input too large\" or \"invalid reference date\" and `rawText` is empty).": [
+      {
+        "executionId": "e6e0312c-db5f-4587-95b1-6070f1168890",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795946288023
+      },
+      {
+        "executionId": "e6e0312c-db5f-4587-95b1-6070f1168890",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795946419713
+      }
     ]
   }
 }
