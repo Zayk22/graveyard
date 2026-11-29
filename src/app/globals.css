@@ -94,6 +94,10 @@ body {
   outline-offset: 2px;
 }
 
+textarea {
+  color-scheme: dark;
+}
+
 .num {
   font-variant-numeric: tabular-nums;
 }

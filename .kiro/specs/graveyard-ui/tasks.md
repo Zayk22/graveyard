@@ -75,7 +75,7 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - Create `src/components/GraveyardSection.tsx`, `src/components/UnreadableLines.tsx` (whole-input errors show only the Caretaker line and the plain reason, via `isWholeInputError`), `src/components/PasteForm.tsx` (first visit and paste more, with the privacy note and the three alert shapes).
   - _Requirements: 1.1, 1.3, 1.5, 6.1, 6.2, 6.3, 6.4, 8.1, 8.3, 8.4_
 
-- [ ] 15. Page wiring
+- [x] 15. Page wiring
   - Replace `src/app/page.tsx` with the client page that uses `useGraveyard` and renders: first visit when there is no stored text, otherwise Header, Hero, Skyline, Ledger with ExorcisePanel, GraveyardSection, UnreadableLines and the footer. Select the first stone by default. Keep the footer text exact.
   - _Requirements: 1.1, 1.5, 1.6, 3.7, 13.1, 13.2_
 

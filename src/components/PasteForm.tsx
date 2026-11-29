@@ -38,7 +38,7 @@ export function PasteForm({
   const reopened = onCancel !== undefined;
 
   return (
-    <div className="grid gap-10 px-4 py-8 min-[760px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] min-[760px]:gap-12 min-[760px]:px-8 min-[760px]:py-12">
+    <div className="grid gap-10 px-4 py-8 max-sm:px-5 min-[760px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] min-[760px]:gap-12 min-[760px]:px-8 min-[760px]:py-12">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -46,15 +46,15 @@ export function PasteForm({
         }}
         noValidate
       >
-        <h1 className="font-heading text-4xl leading-tight text-limestone min-[760px]:text-5xl">
+        <h1 className="font-heading text-4xl leading-tight text-limestone max-sm:text-[30px] min-[760px]:text-5xl">
           Paste your debit alerts.
         </h1>
-        <p className="mt-4 max-w-xl text-base text-fog">
+        <p className="mt-4 max-w-xl text-base text-fog max-sm:text-[15px]">
           Copy the debit texts or emails from your bank and paste them below.
           Graveyard finds the charges that keep coming back.
         </p>
         {!reopened && (
-          <Caretaker className="mt-5 max-w-xl">{FIRST_VISIT_LINE}</Caretaker>
+          <Caretaker className="mt-5 max-w-xl max-sm:text-base!">{FIRST_VISIT_LINE}</Caretaker>
         )}
         <label
           htmlFor="alerts-text"
@@ -71,7 +71,7 @@ export function PasteForm({
           spellCheck={false}
           aria-invalid={error !== null}
           aria-describedby={error !== null ? "alerts-error" : undefined}
-          className="mt-2 block w-full resize-y rounded-control border border-grave bg-soil p-3 text-sm text-limestone placeholder:text-fog"
+          className="mt-2 block w-full resize-y rounded-control max-sm:min-h-[180px] border border-grave bg-soil p-3 text-sm text-limestone placeholder:text-fog"
         />
         {error !== null && (
           <p
@@ -82,7 +82,7 @@ export function PasteForm({
             {error}
           </p>
         )}
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-4 flex flex-wrap gap-3 max-sm:flex-col max-sm:flex-nowrap">
           <button type="submit" className={`${BUTTON} bg-lamp text-stone-ink`}>
             Find hauntings
           </button>
@@ -97,13 +97,13 @@ export function PasteForm({
             <button
               type="button"
               onClick={onCancel}
-              className={`${BUTTON} border border-grave bg-transparent text-limestone`}
+              className={`${BUTTON} border border-grave bg-transparent text-limestone max-sm:border-0 max-sm:text-fog max-sm:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lamp`}
             >
               Cancel
             </button>
           )}
         </div>
-        <p className="mt-5 flex max-w-xl items-start gap-2 text-sm text-fog">
+        <p className="mt-5 flex max-w-xl items-start gap-2 text-sm text-fog max-sm:mt-4 max-sm:text-[13px]">
           <LockIcon size={18} className="mt-0.5 shrink-0" />
           <span>
             Nothing leaves this browser. There is no bank login and no account,

@@ -43,8 +43,6 @@ function Bars() {
   );
 }
 
-const SWIPE_HINT = "Swipe the stones to see each one.";
-
 const LEGEND: { text: string; icon: ReactNode }[] = [
   { text: "Lit window: still charging you", icon: <Arch fill="var(--lamp)" /> },
   {
@@ -63,25 +61,24 @@ export function Hero({ totals }: HeroProps) {
   const hasStones = totals.activeCount + totals.lapsedCount > 0;
   if (!hasStones) {
     return (
-      <section className="px-4 pt-4 pb-2 max-sm:pt-1 max-sm:pb-0 min-[760px]:px-8">
-        <h1 className="max-w-3xl text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[28px] min-[760px]:text-5xl">
+      <section className="px-4 pt-4 pb-2 max-sm:px-5 max-sm:pt-[28px] max-sm:pb-0 min-[760px]:px-8">
+        <h1 className="max-w-3xl text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[30px] max-sm:leading-[1.2] min-[760px]:text-5xl">
           <span className="num">{headline(totals)}</span>
         </h1>
       </section>
     );
   }
   return (
-    <section className="px-4 pt-4 pb-2 max-sm:pt-1 max-sm:pb-0 min-[760px]:px-8">
-      <h1 className="max-w-3xl text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[28px] min-[760px]:text-5xl">
+    <section className="px-4 pt-4 pb-2 max-sm:px-5 max-sm:pt-[28px] max-sm:pb-[28px] min-[760px]:px-8">
+      <h1 className="max-w-3xl text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[30px] max-sm:leading-[1.2] min-[760px]:text-5xl">
         <span className="num">{headline(totals).replace("NGN ", "NGN\u00A0")}</span>
       </h1>
       {sub !== null && (
-        <p className="num mt-3 max-w-2xl text-sm text-fog max-sm:mt-1.5">
+        <p className="num mt-3 max-w-2xl text-sm text-fog max-sm:mt-[14px] max-sm:text-[15px] max-sm:leading-[1.5]">
           {sub}
         </p>
       )}
-      <p className="mt-1 text-xs text-fog sm:hidden">{SWIPE_HINT}</p>
-      <Caretaker className="mt-4 max-w-2xl max-sm:mt-2 max-sm:text-[15px]!">
+      <Caretaker className="mt-4 max-w-2xl max-sm:mt-[16px] max-sm:text-base!">
         {heroCaretaker(totals)}
       </Caretaker>
       <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-fog max-sm:hidden">

@@ -10,6 +10,7 @@ interface SkylineProps {
 }
 
 const RISE_STAGGER_MS = 70;
+const SWIPE_LABEL = "Swipe for more";
 
 export function Skyline({ stones, selectedId, onSelect, sinkingId = null }: SkylineProps) {
   const empty = stones.length === 0;
@@ -20,15 +21,24 @@ export function Skyline({ stones, selectedId, onSelect, sinkingId = null }: Skyl
         aria-hidden="true"
         className="pointer-events-none absolute top-6 right-10 hidden h-16 w-16 rounded-full bg-[color-mix(in_srgb,var(--limestone)_70%,var(--lamp))] shadow-[0_0_80px_24px_color-mix(in_srgb,var(--lamp)_22%,transparent)] min-[760px]:block"
       />
+      {!empty && (
+        <p className="relative mb-0 px-5 text-right text-xs text-fog sm:hidden">
+          {SWIPE_LABEL}
+        </p>
+      )}
       <div
         role="group"
         aria-label="Stones"
-        className={`overflow-x-auto overflow-y-hidden pt-8 max-sm:pt-1 ${
-          empty ? "flex flex-1 flex-col justify-end" : ""
+        className={`overflow-x-auto overflow-y-hidden pt-8 ${
+          empty ? "max-sm:pt-1 flex flex-1 flex-col justify-end" : "max-sm:pt-2 max-sm:pb-2"
         }`}
       >
         <div className="w-full min-w-min">
-        <div className="relative flex items-end gap-4 px-4 pt-6 max-sm:pt-2 min-[760px]:px-8">
+        <div
+          className={`relative flex items-end gap-4 px-4 pt-6 max-sm:px-5 min-[760px]:px-8 ${
+            empty ? "max-sm:pt-2" : "max-sm:pt-0"
+          }`}
+        >
           {/* Fog: a soft vertical gradient, transparent at the top, faint at the ground line. */}
           {!empty && (
             <div
