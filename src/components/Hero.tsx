@@ -60,6 +60,16 @@ const LEGEND: { text: string; icon: ReactNode }[] = [
 
 export function Hero({ totals }: HeroProps) {
   const sub = subLine(totals);
+  const hasStones = totals.activeCount + totals.lapsedCount > 0;
+  if (!hasStones) {
+    return (
+      <section className="px-4 pt-4 pb-2 max-sm:pt-1 max-sm:pb-0 min-[760px]:px-8">
+        <h1 className="max-w-3xl text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[28px] min-[760px]:text-5xl">
+          <span className="num">{headline(totals)}</span>
+        </h1>
+      </section>
+    );
+  }
   return (
     <section className="px-4 pt-4 pb-2 max-sm:pt-1 max-sm:pb-0 min-[760px]:px-8">
       <h1 className="max-w-3xl text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[28px] min-[760px]:text-5xl">

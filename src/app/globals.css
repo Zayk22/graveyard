@@ -61,6 +61,28 @@
   }
 }
 
+@keyframes sink {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+/* A stone sinks below the ground line when it is exorcised. */
+.sink {
+  animation: sink 600ms ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sink {
+    animation: none;
+  }
+}
+
 body {
   background: var(--dusk);
   color: var(--limestone);

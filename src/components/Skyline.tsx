@@ -5,13 +5,16 @@ interface SkylineProps {
   stones: StoneView[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** Id of the stone that is sinking after an exorcise, if any. */
+  sinkingId?: string | null;
 }
 
 const RISE_STAGGER_MS = 70;
 
-export function Skyline({ stones, selectedId, onSelect }: SkylineProps) {
+export function Skyline({ stones, selectedId, onSelect, sinkingId = null }: SkylineProps) {
+  const empty = stones.length === 0;
   return (
-    <div className="relative">
+    <div className={empty ? "relative flex min-h-60 flex-col" : "relative"}>
       {/* Moon: decorative, hidden below 760px. */}
       <div
         aria-hidden="true"
@@ -20,19 +23,25 @@ export function Skyline({ stones, selectedId, onSelect }: SkylineProps) {
       <div
         role="group"
         aria-label="Stones"
-        className="overflow-x-auto overflow-y-hidden pt-8 max-sm:pt-1"
+        className={`overflow-x-auto overflow-y-hidden pt-8 max-sm:pt-1 ${
+          empty ? "flex flex-1 flex-col justify-end" : ""
+        }`}
       >
         <div className="w-full min-w-min">
         <div className="relative flex items-end gap-4 px-4 pt-6 max-sm:pt-2 min-[760px]:px-8">
           {/* Fog: a soft vertical gradient, transparent at the top, faint at the ground line. */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-0 bottom-0 left-0 h-40 bg-[linear-gradient(to_bottom,transparent,color-mix(in_srgb,var(--fog)_14%,transparent))]"
-          />
+          {!empty && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 bottom-0 left-0 h-40 bg-[linear-gradient(to_bottom,transparent,color-mix(in_srgb,var(--fog)_14%,transparent))]"
+            />
+          )}
           {stones.map((stone, i) => (
             <div
               key={stone.haunting.id}
-              className="rise relative min-w-37 max-w-50 flex-[1_1_0%] max-[759px]:min-w-47.5"
+              className={`${
+                stone.haunting.id === sinkingId ? "sink" : "rise"
+              } relative min-w-37 max-w-50 flex-[1_1_0%] max-[759px]:min-w-47.5`}
               style={{ animationDelay: `${i * RISE_STAGGER_MS}ms` }}
             >
               <Stone
