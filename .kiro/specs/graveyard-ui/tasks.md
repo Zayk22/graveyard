@@ -38,10 +38,10 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - [x] 6.2 Create `src/ui-logic/storage.test.ts` (missing, malformed, wrong version, blocked storage via a throwing stub) and `src/ui-logic/storage.property.test.ts` for Property 5.
     - _Requirements: 9.1, 9.3_
 
-- [ ] 7. Sample alerts
+- [x] 7. Sample alerts
   - [x] 7.1 Create `src/ui-logic/sampleAlerts.ts` with `generateSample(referenceDate)` following the table in the design document exactly. Seeded buried records: Hex Gaming Pass (monthly 100,000, paid 2,400,000, 24 charges, exorcised t - 24) and CryptNote (monthly 450,000, paid 2,250,000, 5 charges, exorcised t - 49).
     - _Requirements: 1.2, 11.1, 11.2, 11.3, 11.4_
-  - [ ] 7.2 Create `src/ui-logic/sampleAlerts.test.ts` with unit tests for one fixed reference date and `src/ui-logic/sampleAlerts.property.test.ts` for Property 7. If the property fails, report the counterexample and do not change the expectation.
+  - [x] 7.2 Create `src/ui-logic/sampleAlerts.test.ts` with unit tests for one fixed reference date and `src/ui-logic/sampleAlerts.property.test.ts` for Property 7. If the property fails, report the counterexample and do not change the expectation.
     - _Requirements: 11.1, 11.2, 11.3_
 
 - [ ] 8. Hold progress, tokens and contrast
