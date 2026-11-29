@@ -20,10 +20,10 @@ export function Skyline({ stones, selectedId, onSelect }: SkylineProps) {
       <div
         role="group"
         aria-label="Stones"
-        className="overflow-x-auto overflow-y-hidden pt-8"
+        className="overflow-x-auto overflow-y-hidden pt-8 max-sm:pt-1"
       >
         <div className="w-full min-w-min">
-        <div className="relative flex items-end gap-4 px-4 pt-6 min-[760px]:px-8">
+        <div className="relative flex items-end gap-4 px-4 pt-6 max-sm:pt-2 min-[760px]:px-8">
           {/* Fog: a soft vertical gradient, transparent at the top, faint at the ground line. */}
           <div
             aria-hidden="true"

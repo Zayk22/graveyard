@@ -62,7 +62,7 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - Follow the design boards "The yard, with hauntings" and "On a phone".
   - _Requirements: 3.1, 3.2, 3.4, 3.5, 3.6, 3.8, 3.9, 12.2, 12.3, 12.6_
 
-- [ ] 12. Hero and ledger
+- [x] 12. Hero and ledger
   - Create `src/components/Hero.tsx` (headline, sub line, Caretaker line, legend), `src/components/Ledger.tsx` (heading, epitaph, summary, rows with odd, next, mark and risen styling), `src/components/Header.tsx`.
   - _Requirements: 2.3, 2.4, 2.5, 2.6, 2.7, 4.1, 4.3, 4.4, 4.5, 4.6, 4.7_
 
