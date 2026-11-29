@@ -58,14 +58,15 @@ export function Stone({ stone, selected, onSelect, index, style }: StoneProps) {
       type="button"
       aria-pressed={selected}
       aria-label={label}
+      data-stone-id={haunting.id}
       onClick={() => onSelect(haunting.id)}
-      className={`flex w-full min-h-11 cursor-pointer flex-col items-center px-3 pt-9 pb-4 text-center text-stone-ink ${
+      className={`stone flex w-full min-h-11 cursor-pointer flex-col items-center px-3 pt-9 pb-4 text-center text-stone-ink ${
         lapsed ? "bg-[color-mix(in_srgb,var(--limestone)_70%,var(--soil))]" : "bg-limestone"
-      } ${selected ? "outline-[3px] outline-offset-4 outline-lamp" : ""}`}
+      }`}
       style={{
         height: heightPx,
         borderRadius: ARCH_RADII[index % 3],
-        boxShadow: INNER_SHADE,
+        boxShadow: `var(--stone-ring, 0 0 0 0 transparent), ${INNER_SHADE}`,
         ...style,
       }}
     >

@@ -14,7 +14,7 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - [x] 2.2 Create `src/ui-logic/dates.test.ts` with unit tests (month boundaries, leap days, year ends) and `src/ui-logic/dates.property.test.ts` for Property 4.
     - _Requirements: 10.2, 10.3_
 
-- [ ] 3. Reasons and count words
+- [x] 3. Reasons and count words
   - [x] 3.1 Create `src/ui-logic/reasons.ts` with `reasonText` (mapping from the steering file, unknown reason to the fallback), `countWord` and `isWholeInputError` (true when the reason is "input too large" or "invalid reference date" and `rawText` is empty).
     - _Requirements: 2.5, 8.2, 8.5_
   - [x] 3.2 Create `src/ui-logic/reasons.test.ts` (every reason in the steering file, `countWord` 1 to 12, `isWholeInputError` for both whole-input reasons, for "internal error" and for an ordinary row) and `src/ui-logic/reasons.property.test.ts` for Property 6.
@@ -83,5 +83,5 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - Edit only the components and CSS already created. Check 360, 390, 768 and 1280 pixel widths: no horizontal page scroll, stones scroll inside their own box, ledger stacks above the exorcise panel, 44 pixel targets, focus rings, `aria-pressed`, labels, `aria-live`.
   - _Requirements: 12.2, 12.3, 12.5_
 
-- [ ] 17. Final checkpoint
+- [x] 17. Final checkpoint
   - The developer runs `npx tsc --noEmit` and `npm test` and checks the page against the design boards. Stop and report.

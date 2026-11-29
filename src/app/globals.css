@@ -94,6 +94,18 @@ body {
   outline-offset: 2px;
 }
 
+/* Stones. Selected: 3px lamp outline at the edge. Selected and focused: the same
+   outline plus a 2px gap and a 2px lamp ring (7px total). Focused only: the global
+   2px ring above. The selector is more specific than :focus-visible, so no !important. */
+.stone[aria-pressed="true"] {
+  outline: 3px solid var(--lamp);
+  outline-offset: 0;
+}
+
+.stone[aria-pressed="true"]:focus-visible {
+  --stone-ring: 0 0 0 5px var(--dusk), 0 0 0 7px var(--lamp);
+}
+
 textarea {
   color-scheme: dark;
 }

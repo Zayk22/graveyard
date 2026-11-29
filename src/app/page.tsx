@@ -26,6 +26,7 @@ export default function Home() {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const exorciseRef = useRef(exorcise);
   const focusAfterExorciseRef = useRef(false);
+  const pendingUndoFocusRef = useRef<string | null>(null);
 
   useEffect(() => {
     exorciseRef.current = exorcise;
@@ -50,6 +51,31 @@ export default function Home() {
     const target = stone ?? document.querySelector<HTMLElement>("[data-undo-button]");
     target?.focus();
   }, [toastShown, yard.toast]);
+
+  // After Undo, focus the restored stone, or the main heading if it is not found.
+  const stones = yard.yard.stones;
+  useEffect(() => {
+    const id = pendingUndoFocusRef.current;
+    if (id === null || toastShown) return;
+    pendingUndoFocusRef.current = null;
+    const target = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-stone-id]"),
+    ).find((el) => el.dataset.stoneId === id);
+    if (target) {
+      target.focus();
+      return;
+    }
+    const heading = document.querySelector<HTMLElement>("h1");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus();
+    }
+  }, [stones, toastShown]);
+
+  function handleUndo() {
+    pendingUndoFocusRef.current = yard.toast?.id ?? null;
+    yard.undo();
+  }
 
   function handleExorcise(haunting: Haunting) {
     if (sinkingRef.current) return;
@@ -125,7 +151,7 @@ export default function Home() {
       <footer className="px-4 py-8 text-xs text-fog max-sm:px-5 min-[760px]:px-8">
         {FOOTER_TEXT}
       </footer>
-      <UndoToast toast={yard.toast} onUndo={yard.undo} />
+      <UndoToast toast={yard.toast} onUndo={handleUndo} />
     </main>
   );
 }
