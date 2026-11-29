@@ -50,10 +50,10 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - [x] 8.2 Create `src/ui-logic/holdProgress.property.test.ts` (Property 9) and `src/ui-logic/contrast.property.test.ts` (Property 11). Also create `src/ui-logic/tokens.test.ts`, a unit test that reads `src/app/globals.css` as text (with `node:fs`) and asserts every hex in `tokens.ts` appears in it, compared case-insensitively.
     - _Requirements: 5.2, 12.1, 12.4_
 
-- [ ] 9. Checkpoint, logic complete
+- [x] 9. Checkpoint, logic complete
   - The developer runs `npx tsc --noEmit` and `npm test`. Stop and report. Do not continue until all tests pass.
 
-- [ ] 10. State hook
+- [x] 10. State hook
   - Create `src/ui-logic/useGraveyard.ts`: React hook holding stored state, computing the Reference date once per render pass with `todayUtcIso`, running `parseAlerts`, `detectHauntings` and `buildYard`, and exposing `submitText`, `trySample`, `exorcise`, `undo`, `selectedId`, `select`, `reopenPaste`. `exorcise` and `undo` only call `applyExorcise` and `undoExorcise` from `yard.ts` (keeping the previous state for undo) and contain no exorcise logic of their own. Persist with `saveState` after changes. Load with `loadState` after mount so server and client render match.
   - _Requirements: 1.2, 1.3, 1.4, 5.4, 5.7, 5.8, 9.1, 9.4, 10.1_
 
