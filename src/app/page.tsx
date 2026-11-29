@@ -25,6 +25,7 @@ export default function Home() {
   const sinkingRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const exorciseRef = useRef(exorcise);
+  const focusAfterExorciseRef = useRef(false);
 
   useEffect(() => {
     exorciseRef.current = exorcise;
@@ -37,8 +38,22 @@ export default function Home() {
     [],
   );
 
+  // After an exorcise the Hold button unmounts with its stone. Once the toast
+  // appears, move focus to the newly selected stone, or to Undo when no stone is left.
+  const toastShown = yard.toast !== null;
+  useEffect(() => {
+    if (!toastShown || !focusAfterExorciseRef.current) return;
+    focusAfterExorciseRef.current = false;
+    const stone = document.querySelector<HTMLElement>(
+      '[role="group"][aria-label="Stones"] button[aria-pressed="true"]',
+    );
+    const target = stone ?? document.querySelector<HTMLElement>("[data-undo-button]");
+    target?.focus();
+  }, [toastShown, yard.toast]);
+
   function handleExorcise(haunting: Haunting) {
     if (sinkingRef.current) return;
+    focusAfterExorciseRef.current = true;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
       exorcise(haunting);
@@ -61,7 +76,7 @@ export default function Home() {
   if (status === "paste") {
     const hasText = yard.state.alertsText.trim() !== "";
     return (
-      <main className="min-h-screen bg-dusk">
+      <main className="min-h-screen overflow-x-clip bg-dusk">
         <Header onReopenPaste={yard.reopenPaste} />
         <PasteForm
           key={hasText ? "reopen" : "first"}
@@ -80,7 +95,7 @@ export default function Home() {
   );
 
   return (
-    <main className="min-h-screen bg-dusk pb-24">
+    <main className="min-h-screen overflow-x-clip bg-dusk pb-24">
       <Header onReopenPaste={yard.reopenPaste} />
       <Hero totals={yard.yard.totals} />
       <Skyline

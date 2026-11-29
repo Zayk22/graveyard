@@ -33,7 +33,7 @@ export function Ledger({ stone }: LedgerProps) {
   return (
     <section
       aria-labelledby="ledger-heading"
-      className="bg-soil px-4 py-8 min-[760px]:px-8"
+      className="bg-soil px-4 py-8 max-sm:px-5 min-[760px]:px-8"
     >
       <h2
         id="ledger-heading"

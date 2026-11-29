@@ -79,7 +79,7 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
   - Replace `src/app/page.tsx` with the client page that uses `useGraveyard` and renders: first visit when there is no stored text, otherwise Header, Hero, Skyline, Ledger with ExorcisePanel, GraveyardSection, UnreadableLines and the footer. Select the first stone by default. Keep the footer text exact.
   - _Requirements: 1.1, 1.5, 1.6, 3.7, 13.1, 13.2_
 
-- [ ] 16. Responsive and accessibility pass
+- [x] 16. Responsive and accessibility pass
   - Edit only the components and CSS already created. Check 360, 390, 768 and 1280 pixel widths: no horizontal page scroll, stones scroll inside their own box, ledger stacks above the exorcise panel, 44 pixel targets, focus rings, `aria-pressed`, labels, `aria-live`.
   - _Requirements: 12.2, 12.3, 12.5_
 

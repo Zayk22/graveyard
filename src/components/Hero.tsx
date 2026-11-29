@@ -62,7 +62,7 @@ export function Hero({ totals }: HeroProps) {
   if (!hasStones) {
     return (
       <section className="px-4 pt-4 pb-2 max-sm:px-5 max-sm:pt-[28px] max-sm:pb-0 min-[760px]:px-8">
-        <h1 className="max-w-3xl text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[30px] max-sm:leading-[1.2] min-[760px]:text-5xl">
+        <h1 aria-live="polite" aria-atomic="true" className="max-w-3xl break-words text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[30px] max-sm:leading-[1.2] min-[760px]:text-5xl">
           <span className="num">{headline(totals)}</span>
         </h1>
       </section>
@@ -70,7 +70,7 @@ export function Hero({ totals }: HeroProps) {
   }
   return (
     <section className="px-4 pt-4 pb-2 max-sm:px-5 max-sm:pt-[28px] max-sm:pb-[28px] min-[760px]:px-8">
-      <h1 className="max-w-3xl text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[30px] max-sm:leading-[1.2] min-[760px]:text-5xl">
+      <h1 aria-live="polite" aria-atomic="true" className="max-w-3xl break-words text-balance font-heading text-3xl leading-tight text-limestone max-sm:text-[30px] max-sm:leading-[1.2] min-[760px]:text-5xl">
         <span className="num">{headline(totals).replace("NGN ", "NGN\u00A0")}</span>
       </h1>
       {sub !== null && (

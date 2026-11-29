@@ -15,7 +15,7 @@ export function Header({ onReopenPaste }: HeaderProps) {
         type="button"
         onClick={onReopenPaste}
         aria-label="Paste more alerts"
-        className="min-h-11 rounded-control border border-fog px-4 text-sm text-limestone hover:border-lamp hover:text-lamp focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lamp"
+        className="min-h-11 min-w-11 rounded-control border border-fog px-4 text-sm text-limestone hover:border-lamp hover:text-lamp focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lamp"
       >
         <span aria-hidden="true" className="max-sm:hidden">
           Paste more alerts

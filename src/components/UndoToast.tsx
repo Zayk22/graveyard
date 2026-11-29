@@ -20,6 +20,7 @@ export function UndoToast({ toast, onUndo }: UndoToastProps) {
           </p>
           <button
             type="button"
+            data-undo-button=""
             onClick={onUndo}
             className="min-h-11 min-w-11 shrink-0 cursor-pointer rounded-control border border-lamp px-4 py-2 text-sm font-semibold text-lamp"
           >

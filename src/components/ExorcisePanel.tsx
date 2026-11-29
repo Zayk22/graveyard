@@ -16,7 +16,7 @@ interface ExorcisePanelProps {
 }
 
 const DIALOG_BUTTON =
-  "min-h-11 cursor-pointer rounded-control px-5 py-2 text-base font-semibold";
+  "min-h-11 min-w-11 cursor-pointer rounded-control px-5 py-2 text-base font-semibold";
 
 export function ExorcisePanel({ stone, onExorcise, busy = false }: ExorcisePanelProps) {
   const { haunting, state } = stone;

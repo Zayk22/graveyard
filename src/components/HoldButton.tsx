@@ -88,7 +88,7 @@ export function HoldButton({
       onKeyDown={onKeyDown}
       onKeyUp={onKeyUp}
       onClick={(e) => e.preventDefault()}
-      className="relative min-h-11 w-full cursor-pointer select-none overflow-hidden rounded-control bg-zobo px-4 py-3 text-base font-bold text-white [-webkit-touch-callout:none] [touch-action:none] aria-disabled:cursor-default"
+      className="relative min-h-11 min-w-11 w-full cursor-pointer select-none overflow-hidden rounded-control bg-zobo px-4 py-3 text-base font-bold text-white [-webkit-touch-callout:none] [touch-action:none] aria-disabled:cursor-default"
     >
       <span
         aria-hidden="true"

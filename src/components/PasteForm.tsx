@@ -25,7 +25,7 @@ const EXAMPLES = [
 ];
 
 const BUTTON =
-  "min-h-11 rounded-control px-5 py-2.5 text-sm font-bold cursor-pointer";
+  "min-h-11 min-w-11 rounded-control px-5 py-2.5 text-sm font-bold cursor-pointer";
 
 export function PasteForm({
   initialText,

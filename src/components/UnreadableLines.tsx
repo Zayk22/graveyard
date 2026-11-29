@@ -13,7 +13,10 @@ export function UnreadableLines({ unparseable }: UnreadableLinesProps) {
   const whole = unparseable.find(isWholeInputError);
   if (whole) {
     return (
-      <section aria-label="Unreadable lines" className="px-4 py-8 min-[760px]:px-8">
+      <section
+        aria-label="Unreadable lines"
+        className="px-4 py-8 max-sm:px-5 min-[760px]:px-8"
+      >
         <p role="alert" className="max-w-2xl text-base font-bold text-limestone">
           {reasonText(whole.reason)}
         </p>
@@ -25,7 +28,7 @@ export function UnreadableLines({ unparseable }: UnreadableLinesProps) {
   return (
     <section
       aria-labelledby="unreadable-heading"
-      className="px-4 py-8 min-[760px]:px-8"
+      className="px-4 py-8 max-sm:px-5 min-[760px]:px-8"
     >
       <h2
         id="unreadable-heading"

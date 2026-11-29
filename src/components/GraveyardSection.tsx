@@ -15,7 +15,7 @@ export function GraveyardSection({ records, totals }: GraveyardSectionProps) {
   return (
     <section
       aria-labelledby="graveyard-heading"
-      className="bg-soil px-4 py-10 min-[760px]:px-8"
+      className="bg-soil px-4 py-10 max-sm:px-5 min-[760px]:px-8"
     >
       <h2
         id="graveyard-heading"
