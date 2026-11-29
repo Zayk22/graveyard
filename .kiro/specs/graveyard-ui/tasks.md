@@ -17,13 +17,13 @@ Rules for every task: functions come from `src/lib/index.ts` and types from `../
 - [ ] 3. Reasons and count words
   - [x] 3.1 Create `src/ui-logic/reasons.ts` with `reasonText` (mapping from the steering file, unknown reason to the fallback), `countWord` and `isWholeInputError` (true when the reason is "input too large" or "invalid reference date" and `rawText` is empty).
     - _Requirements: 2.5, 8.2, 8.5_
-  - [ ] 3.2 Create `src/ui-logic/reasons.test.ts` (every reason in the steering file, `countWord` 1 to 12, `isWholeInputError` for both whole-input reasons, for "internal error" and for an ordinary row) and `src/ui-logic/reasons.property.test.ts` for Property 6.
+  - [x] 3.2 Create `src/ui-logic/reasons.test.ts` (every reason in the steering file, `countWord` 1 to 12, `isWholeInputError` for both whole-input reasons, for "internal error" and for an ordinary row) and `src/ui-logic/reasons.property.test.ts` for Property 6.
     - _Requirements: 8.2_
 
-- [ ] 4. Yard model
-  - [ ] 4.1 Create `src/ui-logic/types.ts` and `src/ui-logic/yard.ts` with `classify`, `isOutsideTolerance`, `stoneHeight`, `buildYard`, `makeExorcisedRecord`. Also add pure functions `applyExorcise(state, haunting, today)` and `undoExorcise(state, previous)` in `src/ui-logic/yard.ts`, as specified in the design. `maxMonthlyKobo` for `stoneHeight` is the maximum `estimatedMonthlyCost` over all drawn stones (active, lapsed, risen). Read `src/lib/types.ts` first for exact field names. Import types relatively from `../lib/types`. Use integer arithmetic only.
+- [x] 4. Yard model
+  - [x] 4.1 Create `src/ui-logic/types.ts` and `src/ui-logic/yard.ts` with `classify`, `isOutsideTolerance`, `stoneHeight`, `buildYard`, `makeExorcisedRecord`. Also add pure functions `applyExorcise(state, haunting, today)` and `undoExorcise(state, previous)` in `src/ui-logic/yard.ts`, as specified in the design. `maxMonthlyKobo` for `stoneHeight` is the maximum `estimatedMonthlyCost` over all drawn stones (active, lapsed, risen). Read `src/lib/types.ts` first for exact field names. Import types relatively from `../lib/types`. Use integer arithmetic only.
     - _Requirements: 2.1, 2.2, 3.1, 3.3, 5.4, 5.7, 5.8, 6.1, 6.3, 7.1, 7.2, 7.4_
-  - [ ] 4.2 Create `src/ui-logic/yard.test.ts` (tolerance boundaries, empty input, lapsed excluded, risen included, `makeExorcisedRecord` values; `applyExorcise` then `undoExorcise` restores the previous state exactly; undo after a re-exorcise restores the earlier exorcise date; neither function mutates its arguments) and `src/ui-logic/yard.property.test.ts` for Properties 1, 2, 3 and 10. Build arbitrary hauntings with integer kobo and ISO dates from 2000 to 2100.
+  - [x] 4.2 Create `src/ui-logic/yard.test.ts` (tolerance boundaries, empty input, lapsed excluded, risen included, `makeExorcisedRecord` values; `applyExorcise` then `undoExorcise` restores the previous state exactly; undo after a re-exorcise restores the earlier exorcise date; neither function mutates its arguments) and `src/ui-logic/yard.property.test.ts` for Properties 1, 2, 3 and 10. Build arbitrary hauntings with integer kobo and ISO dates from 2000 to 2100.
     - _Requirements: 2.1, 2.2, 3.3, 7.1, 7.4_
 
 - [ ] 5. Epitaphs and copy

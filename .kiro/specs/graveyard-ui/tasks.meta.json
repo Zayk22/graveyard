@@ -55,6 +55,37 @@
         "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
         "timestamp": 1795946419713
       }
+    ],
+    "4.1 Create `src/ui-logic/types.ts` and `src/ui-logic/yard.ts` with `classify`, `isOutsideTolerance`, `stoneHeight`, `buildYard`, `makeExorcisedRecord`. Also add pure functions `applyExorcise(state, haunting, today)` and `undoExorcise(state, previous)` in `src/ui-logic/yard.ts`, as specified in the design. `maxMonthlyKobo` for `stoneHeight` is the maximum `estimatedMonthlyCost` over all drawn stones (active, lapsed, risen). Read `src/lib/types.ts` first for exact field names. Import types relatively from `../lib/types`. Use integer arithmetic only.": [
+      {
+        "executionId": "c3f812ce-9e2e-4878-9df4-293c70dfd59c",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795946662282
+      },
+      {
+        "executionId": "c3f812ce-9e2e-4878-9df4-293c70dfd59c",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795946730817
+      }
+    ],
+    "4.2 Create `src/ui-logic/yard.test.ts` (tolerance boundaries, empty input, lapsed excluded, risen included, `makeExorcisedRecord` values; `applyExorcise` then `undoExorcise` restores the previous state exactly; undo after a re-exorcise restores the earlier exorcise date; neither function mutates its arguments) and `src/ui-logic/yard.property.test.ts` for Properties 1, 2, 3 and 10. Build arbitrary hauntings with integer kobo and ISO dates from 2000 to 2100.": [
+      {
+        "executionId": "d371da13-7276-477a-86ac-0bcfb98be54c",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795947571064
+      },
+      {
+        "executionId": "d371da13-7276-477a-86ac-0bcfb98be54c",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795947729262
+      }
+    ],
+    "4. Yard model": [
+      {
+        "executionId": "d371da13-7276-477a-86ac-0bcfb98be54c",
+        "chatSessionId": "sess_6ae0aaee-e643-4ba8-a8f3-e0b719527e80",
+        "timestamp": 1795947729749
+      }
     ]
   }
 }
